@@ -3,169 +3,604 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Elsa Cosmetics · Coming soon</title>
-<meta name="description" content="Elsa Cosmetics. Make-up, Kosmetik und Beauty Schulungen in Leverkusen. Die neue Webseite kommt bald.">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#07080A">
+<title>Elsa Cosmetics · Make-up Artist und Kosmetik in Leverkusen</title>
+<meta name="description" content="Make-up Artist und Kosmetikerin in Leverkusen. Fashion, Editorial, Braut, Kosmetik und Schulungen. Im Studio und mobil.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111215'/><text x='16' y='23' font-family='serif' font-size='19' fill='%23E6E9ED' text-anchor='middle'>E</text></svg>">
 <link rel="preload" href="assets/fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/BodoniModa-Italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/BodoniModa.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="scrollcraft.css">
 <style>
-  @font-face { font-family: "Jost"; src: url(assets/fonts/Jost.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-  @font-face { font-family: "Bodoni Moda"; src: url(assets/fonts/BodoniModa-Italic.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
-  :root { --nacht: #07080A; --silber: #C9CED5; --hell: #EEF1F4; --leise: #8E949C; --weich: cubic-bezier(0.22, 1, 0.36, 1); }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--nacht); color: var(--hell); }
-  body { font-family: "Jost", "Futura", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow: hidden; }
-  a { color: inherit; }
-  a:focus-visible { outline: 2px solid var(--silber); outline-offset: 4px; }
+  @font-face { font-family: "Jost"; src: url(assets/fonts/Jost.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Bodoni Moda"; src: url(assets/fonts/BodoniModa.woff2) format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
 
-  /* Bühne: Scheinwerfer von oben, leichte Vignette, feines Filmkorn */
-  .buehne { position: fixed; inset: 0; display: grid; place-items: center; isolation: isolate; }
-  .licht { position: absolute; inset: 0; z-index: -2; pointer-events: none;
-    background:
-      radial-gradient(60vmax 42vmax at calc(50% + var(--lx, 0) * 6%) calc(36% + var(--ly, 0) * 4%), rgb(170 178 190 / calc(0.16 * var(--auf, 0))), rgb(7 8 10 / 0) 70%),
-      radial-gradient(120vmax 90vmax at 50% 50%, rgb(7 8 10 / 0) 40%, rgb(0 0 0 / 0.75) 100%); }
-  .korn { position: absolute; inset: -50%; z-index: 3; pointer-events: none; opacity: 0.06; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: korn 0.9s steps(4) infinite; }
-  @keyframes korn { 0% { transform: translate(0, 0); } 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } 100% { transform: translate(0, 0); } }
-  canvas#staub { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-
-  /* Das Logo aus Silber: Logoform als Maske, darin ein kühler Metallverlauf */
-  .mitte { display: grid; justify-items: center; gap: clamp(26px, 6vh, 56px); width: 100%; padding: 0 clamp(20px, 6vw, 80px); transform: translateY(-4vh); }
-  .marke { position: relative; width: min(100%, 64rem); aspect-ratio: 1300 / 220; perspective: 900px; margin-bottom: clamp(34px, 7vw, 96px); }
-  .marke__kipp { position: absolute; inset: 0; transform: rotateX(calc(var(--ly, 0) * -5deg)) rotateY(calc(var(--lx, 0) * 7deg)); transition: transform 900ms var(--weich); transform-style: preserve-3d; }
-  .metall, .glanz, .spiegel { position: absolute; inset: 0; -webkit-mask: url(assets/logo.svg) center / 100% 100% no-repeat; mask: url(assets/logo.svg) center / 100% 100% no-repeat; }
-  .metall { background: linear-gradient(180deg, #FFFFFF 0%, #E4E8ED 28%, #9AA1AA 48%, #F2F4F7 56%, #B9BFC7 72%, #EEF1F4 100%);
-    clip-path: inset(0 calc((1 - var(--r, 0)) * 100%) 0 0); }
-  .glanz { background: linear-gradient(100deg, transparent 0%, transparent 42%, rgb(255 255 255 / 0.2) 46%, rgb(255 255 255 / 0.95) 50%, rgb(255 255 255 / 0.2) 54%, transparent 58%, transparent 100%);
-    background-size: 280% 100%; background-repeat: no-repeat; background-position: calc(100% - var(--g, 0) * 100%) 0; mix-blend-mode: overlay;
-    clip-path: inset(0 calc((1 - var(--r, 0)) * 100%) 0 0); }
-  /* Spiegelung auf dem schwarzen Boden, läuft weich aus */
-  .spiegel-huelle { position: absolute; left: 0; right: 0; top: 100%; height: 100%; margin-top: 4px; pointer-events: none; opacity: calc(0.4 * var(--sp, 0));
-    -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.7) 0%, rgb(0 0 0 / 0) 58%); mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.7) 0%, rgb(0 0 0 / 0) 58%); }
-  .spiegel { transform: scaleY(-1); filter: blur(1px); background: linear-gradient(180deg, #6E747C, #E4E8ED);
-    clip-path: inset(0 calc((1 - var(--r, 0)) * 100%) 0 0); }
-  /* Lichtstrahl, der das Logo freilegt */
-  .strahl { position: absolute; top: -40%; bottom: -60%; left: calc(var(--r, 0) * 100%); width: 2px; transform: translateX(-1px); opacity: var(--st, 0); pointer-events: none;
-    background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.95) 35%, rgb(255 255 255 / 0.95) 65%, transparent);
-    box-shadow: 0 0 18px 4px rgb(220 228 238 / 0.55), 0 0 80px 22px rgb(180 190 205 / 0.18); }
-  /* Horizont: feine Linie, auf der das Logo steht */
-  .horizont { position: absolute; left: 50%; top: 100%; width: calc(var(--h, 0) * 120%); height: 1px; transform: translate(-50%, 6px);
-    background: linear-gradient(90deg, transparent, rgb(201 206 213 / 0.55) 30%, rgb(238 241 244 / 0.8) 50%, rgb(201 206 213 / 0.55) 70%, transparent); }
-
-  .bald { margin: 0; font-family: "Bodoni Moda", Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(1.6rem, 1.1rem + 2vw, 2.8rem);
-    letter-spacing: calc(0.02em + (1 - var(--b, 0)) * 0.3em); opacity: var(--b, 0); color: var(--hell); transform: translateY(calc((1 - var(--b, 0)) * 10px)); }
-  .zeile { margin: -12px 0 0; font-size: 0.74rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--silber); opacity: var(--z, 0); text-align: center; line-height: 1.8; }
-  .sozial { display: flex; gap: 28px; opacity: var(--z, 0); }
-  .sozial a { font-size: 0.74rem; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--hell); padding: 10px 0;
-    background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 85%; transition: background-size 260ms var(--weich); }
-  @media (hover: hover) and (pointer: fine) { .sozial a:hover { background-size: 100% 1px; } }
-  .fuss { position: fixed; left: 0; right: 0; bottom: calc(18px + env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 22px; opacity: var(--z, 0); }
-  .fuss a { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--leise); text-decoration: none; padding: 8px 2px; }
-  .fuss a:hover { color: var(--hell); }
-  .nur-vorleser { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  @media (max-width: 640px) {
-    .mitte { gap: 26px; transform: translateY(-6vh); }
-    .marke { margin-bottom: 26px; }
-    .zeile { margin-top: -10px; font-size: 0.66rem; letter-spacing: 0.18em; }
-    .zeile span { display: block; }
+  /* Eine einzige flache Grundfarbe: kühles Steingrau. Tinte fast schwarz. */
+  :root {
+    --grund: #DADCDE;            /* Nebelblau, Grundton */
+    --grund-2: #D7D5D9;          /* zartes Flieder, zweiter Ton, fließt mit dem Scrollen ein */
+    --grund-hell: #E7E8EA;
+    --tinte: #111215;
+    --tinte-weich: #3A3D42;
+    --haar: rgb(17 18 21 / 0.22);
+    --sc-canvas: var(--grund); --sc-surface: #A9ADB2;
+    --sc-ink: var(--tinte); --sc-ink-soft: var(--tinte-weich);
+    --sc-accent: var(--tinte); --sc-accent-ink: #E9EBED;
+    --sc-font-display: "Jost", "Futura", system-ui, sans-serif;
+    --sc-font-text: "Jost", "Futura", system-ui, sans-serif;
+    --kopf: 84px;
+    --rand: clamp(18px, 2.4vw, 40px);
   }
+  html { background: var(--grund); }
+  body { background: transparent; color: var(--tinte); }
+  /* Fließender Grund: zwei kühle Töne. Oben mehr Nebelblau, nach unten fließt Flieder ein (--sy = Seitenfortschritt).
+     Zwei weiche Lichtflecken treiben langsam, damit die Fläche lebt, ohne aufzufallen. */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60vmax 50vmax at calc(18% + var(--sy, 0) * 30%) calc(22% + var(--sy, 0) * 20%), rgb(231 232 234 / 0.85), rgb(231 232 234 / 0) 70%),
+      radial-gradient(55vmax 45vmax at calc(88% - var(--sy, 0) * 25%) 82%, rgb(215 213 217 / calc(0.35 + var(--sy, 0) * 0.55)), rgb(215 213 217 / 0) 70%),
+      linear-gradient(165deg, var(--grund) 0%, color-mix(in oklab, var(--grund) calc(100% - var(--sy, 0) * 60%), var(--grund-2)) 55%, var(--grund-2) 120%);
+    animation: fliessen 38s ease-in-out infinite alternate; }
+  @keyframes fliessen { from { transform: scale(1) translate3d(0, 0, 0); } to { transform: scale(1.08) translate3d(-2%, 1.5%, 0); } }
+  .klein { font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1.4; font-weight: 450; margin: 0; }
+  .luecke { background: #FFF3C4; color: #3A2F00; padding: 0 4px; text-transform: none; letter-spacing: 0; }
+  .nur-vorleser { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  main { position: relative; z-index: 1; }
+
+  /* ------------------------------------------------ Kopfzeile ohne Leiste -- */
+  .kopf { position: fixed; top: 0; left: 0; right: 0; z-index: var(--sc-z-chrome); height: var(--kopf); background: transparent;
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: clamp(18px, 3vw, 48px);
+    align-items: center; padding: 0 var(--rand); transition: background-color 240ms var(--sc-ease-out), box-shadow 240ms var(--sc-ease-out); }
+  .kopf.ist-fest { background: rgb(218 220 222 / 0.72); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); box-shadow: 0 1px 0 var(--haar); }
+  .kopf a, .kopf button { color: var(--tinte); }
+  /* Logo in der Kopfzeile: erscheint, sobald das große Logo im Kopf aus dem Bild ist, damit es nie doppelt steht */
+  .kopf__logo { display: block; justify-self: center; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 260ms var(--sc-ease-out), transform 320ms var(--sc-ease-out); }
+  .kopf__logo img { display: block; height: 40px; width: auto; }
+  .kopf.ist-fest .kopf__logo { opacity: 1; transform: none; pointer-events: auto; }
+  .kopf__logo:focus-visible { opacity: 1; transform: none; outline: 2px solid var(--tinte); outline-offset: 4px; }
+  .kopf__stapel { display: grid; justify-items: start; justify-self: start; }
+  .kopf .kreis { justify-self: end; }
+  .kopf__knopf { all: unset; cursor: pointer; display: inline-block; min-height: 20px; text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size 180ms var(--sc-ease-out); }
+  .kopf__knopf:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .kopf__knopf:hover { background-size: 100% 1px; } }
+  .kopf__knopf:active { transform: translateY(1px); }
+  .kreis { all: unset; cursor: pointer; width: 44px; height: 44px; border-radius: 50%; box-sizing: border-box; border: 1px solid var(--tinte); display: grid; place-items: center; margin-top: -4px; transition: transform 160ms var(--sc-ease-out), background-color 160ms var(--sc-ease-out); }
+  .kreis::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--tinte); transition: transform 160ms var(--sc-ease-out); }
+  @media (hover: hover) and (pointer: fine) { .kreis:hover::after { transform: translateY(-5px); } }
+  .kreis:active { transform: scale(0.97); }
+  .kreis:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; }
+
+  /* ------------------------------------- Kopf aus Entwurf 1: Glanz-Logo auf Spiegelfläche -- */
+  .titel { position: relative; min-height: 100svh; overflow: clip; display: grid; align-content: center; isolation: isolate;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 74%, rgb(255 255 255 / 0) 100%); }
+  /* Spiegelfläche: beginnt an der Grundlinie der Logo-Buchstaben (54,5 % der Logo-Höhe) und läuft unten weich ins Steingrau aus */
+  .marke__boden { position: absolute; top: 54.5%; left: -100vw; right: -100vw; height: 200vh; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 12%, rgb(255 255 255 / 0) 25%); border-top: 1px solid rgb(255 255 255 / 0.9);
+    box-shadow: 0 -1px 0 rgb(17 18 21 / 0.06); }
+  .titel__licht { position: absolute; inset: -20% -10% auto auto; width: 70vw; aspect-ratio: 1; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 70%);
+    transform: translate3d(calc(var(--lx, 0) * 40px), calc(var(--ly, 0) * 30px), 0); transition: transform 600ms var(--sc-ease-out); }
+  .titel__marke { position: relative; padding-inline: var(--rand); }
+  .marke { position: relative; width: min(100%, 72rem); margin-inline: auto; }
+  .marke img { width: 100%; height: auto; display: block; }
+  .marke__schimmer { position: absolute; inset: 0; pointer-events: none;
+    -webkit-mask: url(assets/elsa-logo-schwarz.svg) center / 100% 100% no-repeat; mask: url(assets/elsa-logo-schwarz.svg) center / 100% 100% no-repeat;
+    background: linear-gradient(100deg, transparent 0%, transparent 42%, rgb(255 255 255 / 0.15) 45%, rgb(236 240 245 / 0.95) 50%, rgb(255 255 255 / 0.15) 55%, transparent 58%, transparent 100%);
+    background-size: 260% 100%; background-repeat: no-repeat; background-position: calc(100% - var(--schimmer, 0) * 100%) 0; }
+
+  /* ------------------------------------- Drei Kacheln, mittig, klickbar -- */
+  .angebot { padding: 14vh var(--rand) 12vh; display: grid; justify-items: center; gap: 4vh; }
+  .angebot__kopf { text-align: center; display: grid; gap: 10px; }
+  .angebot__kopf .klein { font-size: calc(0.72rem + 5px); }
+  .angebot__kopf h2 { margin: 0; font-weight: 300; font-size: clamp(2.2rem, 4.4vw, 4.4rem); line-height: 1; letter-spacing: -0.035em; }
+  .kacheln { list-style: none; margin: 0; padding: 0; width: min(100%, 76rem); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 30px); }
+  .kachel { all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 10px; width: 100%; color: var(--tinte); }
+  .kachel__rahmen { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #A6AAAF; }
+  .kachel__rahmen img { width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--sc-ease-out), filter 400ms var(--sc-ease-out); }
+  .kachel__mehr { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; padding: 16px 18px;
+    background: linear-gradient(to top, rgb(17 18 21 / 0.72), rgb(17 18 21 / 0)); color: #F2F4F6; transform: translateY(101%); transition: transform 380ms var(--sc-ease-out); }
+  .kachel__plus { width: 30px; height: 30px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; font-size: 18px; line-height: 1; font-weight: 300; transition: transform 380ms var(--sc-ease-out); }
+  .kachel__name { font-weight: 300; font-size: clamp(1.7rem, 2.6vw, 2.6rem); line-height: 1; letter-spacing: -0.03em; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; padding-bottom: 4px; justify-self: start; transition: background-size 380ms var(--sc-ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .kachel:hover .kachel__rahmen img { transform: scale(1.06); }
+    .kachel:hover .kachel__mehr { transform: none; }
+    .kachel:hover .kachel__plus { transform: rotate(90deg); }
+    .kachel:hover .kachel__name { background-size: 100% 1px; }
+  }
+  .kachel:focus-visible { outline: 2px solid var(--tinte); outline-offset: 6px; }
+  .kachel:focus-visible .kachel__mehr { transform: none; }
+  .kachel:active .kachel__rahmen { transform: scale(0.985); }
+  .kachel__rahmen { transition: transform 160ms var(--sc-ease-out); }
+
+  /* Detail: die Kachel wächst zu einer großen Karte */
+  .detail { padding: 0; border: 0; margin: auto; width: min(94vw, 72rem); max-width: none; max-height: min(88svh, 50rem); background: var(--grund-hell); color: var(--tinte); overflow: hidden; }
+  .detail::backdrop { background: rgb(38 41 45 / 0); transition: background-color 360ms var(--sc-ease-out); }
+  .detail.ist-offen::backdrop { background: rgb(38 41 45 / 0.72); }
+  .detail__innen { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); height: min(88svh, 50rem); }
+  .detail__bild { position: relative; overflow: hidden; background: #A6AAAF; }
+  .detail__bild img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 900ms var(--sc-ease-out); }
+  .detail.ist-offen .detail__bild img { transform: none; }
+  .detail__text { overflow: auto; padding: clamp(24px, 4vw, 56px); display: grid; align-content: start; gap: 20px; }
+  .detail__text > * { opacity: 0; transform: translateY(10px); transition: opacity 360ms var(--sc-ease-out), transform 460ms var(--sc-ease-out); }
+  .detail.ist-offen .detail__text > * { opacity: 1; transform: none; }
+  .detail.ist-offen .detail__text > *:nth-child(2) { transition-delay: 60ms; } .detail.ist-offen .detail__text > *:nth-child(3) { transition-delay: 120ms; }
+  .detail.ist-offen .detail__text > *:nth-child(4) { transition-delay: 180ms; } .detail.ist-offen .detail__text > *:nth-child(5) { transition-delay: 240ms; }
+  .detail.ist-offen .detail__text > *:nth-child(n+6) { transition-delay: 300ms; }
+  .detail__oben { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+  .detail__zu { all: unset; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 10px; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; margin-top: -12px; }
+  .detail__zu span { width: 30px; height: 30px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; font-size: 18px; transform: rotate(45deg); }
+  .detail__zu:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; }
+  .detail h3 { margin: 0; font-weight: 300; font-size: clamp(2.6rem, 4.6vw, 4.6rem); line-height: 0.98; letter-spacing: -0.04em; }
+  .detail__lead { margin: 0; font-weight: 300; font-size: clamp(1.25rem, 1.7vw, 1.6rem); line-height: 1.3; letter-spacing: -0.01em; max-width: 30ch; }
+  .detail p { margin: 0; max-width: 52ch; color: var(--tinte-weich); }
+  .detail .liste li { grid-template-columns: minmax(0, 1fr) auto; }
+  .kurse { display: grid; gap: 10px; }
+  .liste__zusatz { display: block; margin-top: 4px; font-size: var(--sc-t-sm); color: var(--tinte-weich); }
+  .kurse__titel { color: var(--tinte-weich); }
+  .detail .liste--kurse li { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+  .detail .liste--kurse .liste__notiz { grid-column: 1; text-align: left; max-width: 52ch; line-height: 1.5; }
+  .detail__knopf { justify-self: start; display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 22px; background: var(--tinte); color: #F2F4F6; text-decoration: none; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; transition: background-color 160ms var(--sc-ease-out); }
+  @media (hover: hover) and (pointer: fine) { .detail__knopf:hover { background: #2B2E33; } }
+  .detail__knopf:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; }
+  button.detail__knopf { border: 0; cursor: pointer; font-family: inherit; }
+  .detail__knopf span { transition: transform 220ms var(--sc-ease-out); }
+  .detail__knopf[aria-expanded="true"] span { transform: rotate(90deg); }
+  .detail__knopf:active { transform: translateY(1px); }
+  .detail article[hidden] { display: none; }
+
+  /* ------------------------------------------------ Die großen Sätze -- */
+  .satz { min-height: 92vh; min-height: 92svh; display: grid; align-content: center; padding: 10vh var(--rand); }
+  .satz__text { margin: 0 0 0 16.5vw; font-weight: 300; font-size: clamp(3rem, 8.6vw, 9.6rem); line-height: 1.02; letter-spacing: -0.04em; max-width: 9.6em; text-wrap: balance; }
+  .satz--rechts { justify-items: end; gap: 7vh; min-height: 80vh; min-height: 80svh; padding-bottom: 4vh; }
+  .satz--rechts .satz__text { margin: 0 8vw 0 0; text-align: right; font-size: clamp(2.4rem, 6vw, 6.6rem); max-width: 11.5em; }
+
+  /* ------------------------------------------------ Raster: Über mich -- */
+  .raster { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; padding: 16vh var(--rand) 18vh; }
+  .raster__bild { grid-column: 1 / span 3; position: sticky; top: calc(var(--kopf) + 28px); margin: 0; display: grid; gap: 10px; }
+  .raster__bild img { width: 100%; height: auto; aspect-ratio: 893 / 1116; object-fit: cover; }
+  .raster__bloecke { grid-column: 5 / -1; display: grid; gap: 15vh; }
+  .block { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); column-gap: 24px; }
+  .block > h2 { padding-top: 0.55em; }
+  .block__lead { margin: 0 0 1.4em; font-weight: 300; font-size: clamp(1.6rem, 2.4vw, 2.5rem); line-height: 1.18; letter-spacing: -0.02em; max-width: 24ch; text-wrap: balance; }
+  .block__text { display: grid; gap: 1.1em; max-width: 60ch; padding-top: 1.1em; border-top: 1px solid var(--haar); }
+  .block__text p { margin: 0; line-height: 1.65; color: var(--tinte-weich); }
+  .fakten { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--haar); }
+  .fakten li { padding: 12px 0; border-bottom: 1px solid var(--haar); }
+  .haltung { margin: 0; font-weight: 300; font-size: clamp(1.6rem, 2.4vw, 2.5rem); line-height: 1.22; letter-spacing: -0.02em; max-width: 26ch; text-wrap: balance; }
+  .liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--haar); }
+  .liste li { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 28px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--haar); }
+  .liste__name { font-size: var(--sc-t-lg); font-weight: 400; letter-spacing: -0.01em; }
+  .liste__notiz { color: var(--tinte-weich); text-align: right; font-size: var(--sc-t-sm); }
+  .ganz { white-space: nowrap; }
+  /* Schmale Laptops: Notiz unter den Namen, sonst werden die Namen gequetscht. */
+  @media (min-width: 761px) and (max-width: 1099px) { .kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 46rem); } }
+  @media (min-width: 761px) and (max-width: 1359px) {
+    #leistungen .liste li { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+    #leistungen .liste__notiz { grid-column: 1; text-align: left; }
+  }
+
+  /* ------------------------------------------------ Schluss: unterschrieben -- */
+  .schluss__buehne { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; padding: calc(var(--kopf) + 1.5vh) var(--rand) 0; }
+  .schluss__platz { position: relative; min-height: 0; }
+  .schluss__platz svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--tinte); }
+  .schluss__inhalt { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 22px; padding: 3vh 0 4vh; border-top: 1px solid var(--haar); }
+  .schluss__titel { grid-column: 1 / span 5; margin: 0; font-weight: 300; font-size: clamp(2.1rem, 3.6vw, 3.9rem); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
+  .schluss__rechts { grid-column: 7 / -1; display: grid; gap: 22px; }
+  .schluss__rechts > p { margin: 0; max-width: 52ch; color: var(--tinte-weich); }
+  .kontakt { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+  .kontakt li { display: grid; gap: 3px; }
+  .kontakt .klein { color: var(--tinte-weich); }
+  .kontakt a { color: var(--tinte); }
+  .fuss { display: flex; flex-wrap: wrap; gap: 6px 26px; padding: 16px 0 calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--haar); color: var(--tinte-weich); }
+  .fuss a { color: var(--tinte); }
+
+  /* Die Unterschrift im Schluss steht immer sichtbar (seit 17.11.2026, vorher schrieb sie sich beim Scrollen). */
+
+  /* ------------------------------------------------ Handy -- */
+  @media (max-width: 760px) {
+    :root { --kopf: 70px; }
+    .kopf { column-gap: 10px; }
+    .kopf__logo img { height: 26px; }
+    .kopf__knopf { min-height: 22px; display: inline-flex; align-items: center; }
+    .kreis { margin-top: -2px; }
+    .angebot { padding-top: 10vh; }
+    .kacheln { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    .kachel__rahmen { aspect-ratio: 5 / 4; }
+    .kachel__mehr { transform: none; }
+    .detail { width: 100vw; max-height: 100svh; height: 100svh; margin: 0; }
+    .detail__innen { grid-template-columns: minmax(0, 1fr); grid-template-rows: 34svh minmax(0, 1fr); height: 100svh; }
+    .detail__text { padding: 22px 20px calc(28px + env(safe-area-inset-bottom)); gap: 16px; }
+    .satz__text { margin-left: 0; font-size: clamp(2.9rem, 13.4vw, 4.4rem); }
+    .satz--rechts .satz__text { margin-right: 0; font-size: clamp(2.3rem, 10vw, 3.4rem); }
+    .raster { grid-template-columns: minmax(0, 1fr); padding-top: 9vh; row-gap: 9vh; }
+    .raster__bild { grid-column: 1; position: relative; top: 0; width: 64%; }
+    .raster__bloecke { grid-column: 1; gap: 10vh; }
+    .block { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+    .block > h2 { padding-top: 0; }
+    .liste li { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+    .liste__notiz { grid-column: 2; text-align: left; }
+    #leistungen .liste__notiz { grid-column: 1; }
+    .schluss__inhalt { grid-template-columns: minmax(0, 1fr); padding: 2.2vh 0 2.4vh; row-gap: 14px; }
+    .schluss__titel, .schluss__rechts { grid-column: 1; }
+    .schluss__titel { font-size: 2rem; }
+    .schluss__rechts { gap: 14px; }
+    .schluss__rechts > p { font-size: var(--sc-t-sm); }
+    .kontakt { gap: 10px 16px; }
+    .fuss { gap: 4px 16px; padding-top: 12px; }
+  }
+  @media (max-width: 760px) and (max-height: 700px) { .schluss__rechts > p { display: none; } }
+
+  /* Ruhige Fassung: Band als wischbare Leiste, Unterschrift steht sofort. */
   @media (prefers-reduced-motion: reduce) {
-    .korn { animation: none; }
-    .marke__kipp { transition: none; transform: none; }
+    .titel__licht, .kachel__rahmen img, .kachel__mehr, .kachel__plus, .detail__bild img, .detail__text > *, .detail::backdrop { transition: none; }
+    .marke__schimmer { display: none; }
+    body::before { animation: none; }
   }
 </style>
 </head>
 <body>
-<main class="buehne" id="buehne">
-  <div class="licht" aria-hidden="true"></div>
-  <canvas id="staub" aria-hidden="true"></canvas>
-  <div class="korn" aria-hidden="true"></div>
-  <div class="mitte">
-    <h1 class="nur-vorleser">Elsa Cosmetics. Where beauty becomes art. Die neue Webseite kommt bald.</h1>
-    <div class="marke" aria-hidden="true">
-      <div class="marke__kipp">
-        <div class="spiegel-huelle"><div class="spiegel"></div></div>
-        <div class="metall"></div>
-        <div class="glanz"></div>
-        <div class="horizont"></div>
-        <div class="strahl"></div>
+<a href="#inhalt" style="position:absolute;left:-999px;top:8px;z-index:99;background:#111215;color:#fff;padding:10px 14px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Zum Inhalt springen</a>
+
+<!-- Elsas echte Unterschrift als Pfad (Vorlage quellen/elsa/unterschrift-original/IMG_4494.jpg, kalligraphisch geglättet) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="elsa-zug" viewBox="0 0 639.83 569.50"><path fill-rule="evenodd" d="M468.42 566.49C442.68 566.35 436.34 566.18 424.33 565.32C389.93 562.87 361.31 558.38 336.00 551.48C332.46 550.52 332.29 550.47 331.83 550.34C330.51 549.94 329.36 549.61 327.50 549.08C326.35 548.75 325.00 548.34 324.50 548.17C324.00 548.00 322.68 547.58 321.58 547.24C315.12 545.24 295.22 538.31 293.58 537.50C293.40 537.41 292.31 536.99 291.17 536.58C290.02 536.17 288.93 535.76 288.75 535.67C288.57 535.58 287.52 535.17 286.42 534.74C283.69 533.69 271.58 528.86 270.75 528.50C270.38 528.34 269.56 528.00 268.92 527.75C268.28 527.50 267.45 527.16 267.08 527.00C266.72 526.84 265.89 526.50 265.25 526.25C264.61 526.00 263.78 525.66 263.42 525.49C263.05 525.33 262.38 525.05 261.92 524.87C261.01 524.52 258.32 523.41 253.50 521.41C251.80 520.71 249.63 519.82 248.67 519.42C247.70 519.03 244.78 517.83 242.17 516.75C239.55 515.68 236.40 514.39 235.17 513.89C233.93 513.39 232.77 512.92 232.58 512.83C232.40 512.75 231.46 512.37 230.50 512.00C229.54 511.63 228.60 511.25 228.42 511.17C228.23 511.08 227.67 510.86 227.17 510.67C226.66 510.48 226.10 510.25 225.92 510.17C225.73 510.08 224.23 509.49 222.58 508.85C220.93 508.21 218.51 507.27 217.20 506.76C215.89 506.25 214.78 505.83 214.73 505.83C214.68 505.83 214.40 505.72 214.11 505.59C213.82 505.45 212.42 504.93 211.00 504.42C209.58 503.91 208.19 503.39 207.92 503.26C206.77 502.73 197.03 499.34 189.67 496.91C179.85 493.66 177.80 493.09 177.22 493.41C176.83 493.62 174.13 495.48 171.75 497.16C171.16 497.57 167.71 499.83 164.42 501.96C160.46 504.51 150.32 510.50 146.42 512.58C145.59 513.02 144.20 513.78 143.33 514.26C138.43 516.95 129.18 521.56 123.83 523.96C123.42 524.15 122.63 524.50 122.08 524.75C119.11 526.08 112.19 529.01 109.42 530.10C107.68 530.79 106.02 531.45 105.75 531.58C105.48 531.70 104.95 531.89 104.58 532.00C104.22 532.11 103.69 532.31 103.42 532.43C101.44 533.33 90.61 537.00 85.75 538.42C60.19 545.89 39.22 546.68 21.67 540.84C13.88 538.24 9.35 535.99 6.70 533.37C2.58 529.30 1.82 523.18 4.71 517.42C6.26 514.33 10.29 509.57 13.19 507.41C13.43 507.23 14.14 506.66 14.77 506.15C17.21 504.17 25.71 498.50 26.23 498.50C26.30 498.50 26.55 498.36 26.80 498.19C27.05 498.02 28.15 497.39 29.25 496.79C36.03 493.09 43.48 489.71 49.58 487.57C50.23 487.35 50.98 487.06 51.25 486.93C52.85 486.20 60.97 483.72 64.83 482.78C74.66 480.38 81.45 479.32 92.33 478.47C95.97 478.18 111.70 478.18 115.58 478.47C122.57 478.98 129.86 479.82 136.08 480.82C145.18 482.29 155.93 484.66 165.17 487.24C166.59 487.64 167.98 488.01 168.26 488.07C168.80 488.19 169.03 488.05 172.25 485.67C173.08 485.06 174.31 484.15 175.00 483.65C175.69 483.14 176.96 482.20 177.83 481.54C179.37 480.39 180.03 479.88 182.74 477.75C183.44 477.20 184.25 476.56 184.55 476.33C188.86 472.98 197.31 465.85 201.16 462.33C202.51 461.10 204.84 458.96 206.35 457.58C213.01 451.49 227.60 436.53 232.65 430.63C233.14 430.06 234.30 428.73 235.23 427.68C236.16 426.64 237.22 425.40 237.60 424.93C237.97 424.47 238.72 423.58 239.27 422.97C239.81 422.36 240.85 421.13 241.58 420.24C242.32 419.35 243.37 418.07 243.92 417.40C245.26 415.78 245.79 415.11 246.76 413.86C247.21 413.29 248.00 412.29 248.50 411.65C249.00 411.01 250.32 409.32 251.42 407.88C252.52 406.45 253.64 404.99 253.92 404.65C254.19 404.31 255.17 403.01 256.08 401.76C257.00 400.50 258.28 398.77 258.92 397.91C259.56 397.06 260.72 395.44 261.50 394.34C262.28 393.23 263.15 392.00 263.43 391.62C263.96 390.88 265.67 388.42 267.88 385.17C269.80 382.35 273.74 376.41 275.33 373.92C276.93 371.42 277.17 371.03 278.26 369.33C278.69 368.65 280.21 366.17 281.61 363.83C283.02 361.50 284.40 359.23 284.67 358.80C285.64 357.28 287.15 354.45 287.07 354.31C287.02 354.23 284.08 354.22 280.53 354.27C263.57 354.54 247.04 353.18 234.58 350.50C227.64 349.01 225.79 348.55 220.83 347.09C220.05 346.86 218.74 346.48 217.92 346.24C216.42 345.80 208.86 343.16 207.92 342.74C207.30 342.47 206.50 342.13 204.67 341.39C203.89 341.07 202.70 340.55 202.03 340.24C201.35 339.92 200.77 339.67 200.74 339.67C200.64 339.67 197.97 338.41 195.33 337.12C190.44 334.72 186.25 332.25 182.00 329.25C172.18 322.34 166.58 313.88 165.41 304.17C163.91 291.78 168.62 276.57 179.22 259.58C180.58 257.40 183.51 252.98 184.25 252.00C184.63 251.50 185.73 250.03 186.68 248.75C190.39 243.76 197.81 235.23 202.76 230.26C205.94 227.06 213.06 220.50 215.25 218.75C215.71 218.38 216.91 217.37 217.92 216.50C220.42 214.33 221.57 213.37 222.60 212.58C223.08 212.22 224.09 211.43 224.84 210.83C229.48 207.15 231.91 205.31 238.83 200.25C240.53 199.01 242.78 197.39 243.83 196.66C250.15 192.25 251.56 191.28 254.83 189.11C257.16 187.56 261.92 184.46 264.08 183.08C266.46 181.56 267.49 180.91 268.25 180.42C268.71 180.12 269.76 179.49 270.58 179.01C271.41 178.52 272.83 177.66 273.75 177.09C274.67 176.52 276.43 175.46 277.67 174.75C278.90 174.03 280.63 173.03 281.50 172.53C282.37 172.03 283.76 171.23 284.58 170.75C286.26 169.79 291.08 167.11 296.00 164.42C300.36 162.04 318.89 152.79 322.58 151.16C323.04 150.96 323.98 150.53 324.67 150.22C325.35 149.90 326.18 149.52 326.50 149.38C326.82 149.23 327.68 148.84 328.42 148.50C330.02 147.75 337.36 144.59 340.50 143.29C345.85 141.07 346.83 140.67 346.93 140.67C346.99 140.67 347.27 140.56 347.56 140.43C348.38 140.05 350.87 139.06 351.33 138.92C351.56 138.85 352.05 138.65 352.42 138.48C352.78 138.32 353.65 137.98 354.33 137.74C355.02 137.50 355.81 137.20 356.08 137.07C356.71 136.79 360.67 135.31 364.58 133.90C366.23 133.30 367.66 132.71 367.76 132.58C368.02 132.25 370.34 120.20 370.99 115.81C371.07 115.23 371.33 113.55 371.56 112.08C373.42 100.20 374.49 87.37 374.50 76.75C374.53 53.38 375.58 39.20 378.27 25.67C380.00 16.97 384.24 3.43 385.35 3.08C385.96 2.88 386.47 3.43 386.18 3.97C385.53 5.21 383.93 10.80 383.25 14.25C382.14 19.86 381.92 22.85 381.92 31.67C381.92 39.44 381.95 39.91 382.84 51.08C384.04 66.14 384.24 70.91 384.11 81.33C383.92 96.58 382.69 109.41 379.90 125.07C379.58 126.89 379.37 128.44 379.45 128.51C379.52 128.58 382.06 127.82 385.08 126.83C391.29 124.79 394.67 123.71 396.50 123.18C397.19 122.98 398.05 122.71 398.42 122.59C398.78 122.46 399.65 122.20 400.33 122.00C402.58 121.34 403.24 121.14 403.67 120.99C405.95 120.22 424.56 114.97 432.50 112.86C433.92 112.48 436.06 111.91 437.25 111.59C448.58 108.56 472.01 102.82 488.42 99.06C489.79 98.74 491.85 98.26 493.00 98.00C495.88 97.32 503.20 95.66 505.92 95.07C506.56 94.93 507.72 94.67 508.50 94.49C509.28 94.32 511.00 93.94 512.33 93.66C513.66 93.37 515.57 92.96 516.58 92.74C522.02 91.57 534.05 89.17 541.17 87.84C542.22 87.64 543.61 87.38 544.25 87.25C572.80 81.61 592.91 80.62 607.02 84.17C613.31 85.76 621.33 89.28 625.91 92.46C637.38 100.45 639.98 110.74 633.70 123.27C630.68 129.30 626.41 135.15 618.84 143.65C607.00 156.95 593.13 169.20 575.44 181.97C574.72 182.49 573.67 183.26 573.11 183.67C572.54 184.09 571.56 184.78 570.92 185.22C570.27 185.66 569.11 186.47 568.33 187.01C567.55 187.56 566.24 188.47 565.42 189.04C564.59 189.61 563.50 190.36 563.00 190.71C561.38 191.83 550.99 198.72 548.61 200.26C547.34 201.08 545.54 202.24 544.61 202.85C539.56 206.12 536.33 208.11 527.41 213.43C512.95 222.05 504.72 226.56 496.50 230.37C496.00 230.61 494.86 231.14 493.98 231.57C493.10 231.99 492.33 232.33 492.28 232.33C492.23 232.33 491.56 232.62 490.80 232.98C490.04 233.33 488.22 234.12 486.75 234.74C485.28 235.36 483.67 236.05 483.17 236.26C480.47 237.40 473.62 240.20 469.00 242.04C467.85 242.49 466.69 242.97 466.42 243.09C466.14 243.21 464.68 243.81 463.17 244.41C461.65 245.02 460.19 245.62 459.92 245.75C459.64 245.87 458.40 246.39 457.15 246.89C455.91 247.40 454.47 248.01 453.95 248.24C453.44 248.47 452.97 248.67 452.92 248.67C452.83 248.67 452.24 248.91 450.75 249.58C447.42 251.08 445.91 251.66 445.63 251.57C445.12 251.41 445.33 250.79 446.00 250.47C448.25 249.39 458.00 244.53 459.08 243.94C459.82 243.55 461.02 242.90 461.75 242.51C462.48 242.11 463.16 241.74 463.25 241.67C463.34 241.60 463.90 241.28 464.50 240.95C466.39 239.92 468.22 238.87 469.17 238.29C469.67 237.98 470.57 237.45 471.17 237.11C471.76 236.77 472.36 236.42 472.50 236.33C472.64 236.25 474.55 235.08 476.75 233.74C478.95 232.40 481.01 231.14 481.33 230.93C481.65 230.72 482.44 230.24 483.08 229.85C483.72 229.46 485.19 228.55 486.33 227.83C487.48 227.11 488.87 226.25 489.42 225.93C489.97 225.61 492.67 223.96 495.42 222.26C498.17 220.56 500.90 218.90 501.50 218.56C509.40 214.11 524.72 204.98 530.37 201.36C530.90 201.03 531.98 200.35 532.79 199.85C533.59 199.36 535.07 198.41 536.08 197.75C537.09 197.09 539.12 195.78 540.58 194.83C544.77 192.13 551.37 187.72 554.50 185.52C554.91 185.23 555.77 184.64 556.42 184.20C558.74 182.61 560.44 181.41 561.75 180.46C562.48 179.93 563.53 179.18 564.08 178.80C565.15 178.07 566.18 177.32 571.33 173.47C575.30 170.51 578.51 168.01 581.13 165.83C581.74 165.33 582.67 164.58 583.19 164.17C587.33 160.92 594.15 154.70 600.26 148.59C604.87 143.97 606.91 141.79 611.99 136.00C615.60 131.89 620.46 125.20 622.70 121.25C624.20 118.60 624.51 117.98 625.43 115.83C628.22 109.26 628.51 104.44 626.40 99.43C625.13 96.43 622.27 93.07 619.36 91.20C610.31 85.36 591.79 84.87 564.25 89.75C563.47 89.89 562.18 90.11 561.38 90.26C553.18 91.69 535.19 95.19 528.83 96.58C528.24 96.71 527.00 96.97 526.08 97.17C525.17 97.36 523.93 97.62 523.33 97.75C522.28 97.98 518.77 98.74 514.83 99.60C512.97 100.00 511.88 100.24 508.12 101.09C504.09 102.01 502.48 102.38 500.50 102.84C499.35 103.11 497.10 103.63 495.50 104.00C484.31 106.58 458.58 112.86 450.83 114.91C449.69 115.21 447.40 115.81 445.75 116.25C435.29 119.00 426.38 121.47 416.67 124.33C403.74 128.15 380.95 135.54 378.12 136.84C377.60 137.08 377.46 137.50 376.83 140.58C376.62 141.59 376.24 143.32 375.98 144.42C375.73 145.52 375.40 147.02 375.25 147.75C374.76 150.11 370.26 168.58 369.01 173.33C368.75 174.30 368.27 176.17 367.92 177.50C366.65 182.43 363.72 193.26 362.48 197.58C361.92 199.51 361.15 202.25 360.75 203.67C359.93 206.59 359.50 208.08 358.51 211.42C358.13 212.70 357.64 214.35 357.42 215.08C355.93 220.09 353.81 226.86 351.05 235.33C348.32 243.74 347.33 246.60 342.93 258.83C341.24 263.55 339.62 268.02 339.33 268.75C339.05 269.48 338.47 270.98 338.05 272.08C336.86 275.19 333.32 284.08 331.91 287.50C329.15 294.19 328.16 296.56 327.64 297.67C327.45 298.08 326.82 299.50 326.24 300.83C325.17 303.29 323.89 306.17 321.59 311.25C317.28 320.76 309.12 337.06 304.29 345.80C303.24 347.71 302.85 348.58 302.97 348.70C303.23 348.97 344.61 347.46 365.75 346.42C374.38 345.99 378.46 345.84 388.67 345.59C417.70 344.85 425.14 344.52 435.64 343.50C438.31 343.24 438.96 343.22 439.13 343.40C439.55 343.81 438.94 343.96 435.00 344.41C432.85 344.65 428.68 345.14 425.75 345.50C420.30 346.17 413.43 347.01 407.33 347.74C396.49 349.05 383.26 350.30 374.58 350.82C367.55 351.25 328.39 352.78 303.58 353.60C301.75 353.66 300.14 353.77 300.00 353.84C299.86 353.91 299.38 354.63 298.93 355.44C298.48 356.25 297.16 358.53 296.00 360.50C294.84 362.47 293.54 364.68 293.11 365.42C292.67 366.15 291.92 367.39 291.44 368.17C290.96 368.95 290.03 370.45 289.39 371.50C283.84 380.56 275.30 393.33 269.67 400.98C268.70 402.29 267.81 403.53 267.67 403.72C267.43 404.08 262.10 411.11 260.67 412.98C259.69 414.25 258.72 415.48 257.63 416.86C257.15 417.47 256.38 418.45 255.93 419.03C255.48 419.61 254.84 420.38 254.49 420.75C254.15 421.12 253.58 421.80 253.23 422.26C252.50 423.21 250.99 425.03 249.24 427.05C248.59 427.80 247.43 429.17 246.67 430.08C236.78 441.91 220.51 458.32 207.49 469.62C205.98 470.93 203.96 472.68 203.00 473.52C201.43 474.89 200.26 475.85 196.03 479.29C194.85 480.25 192.39 482.17 190.01 484.00C188.27 485.34 183.08 489.22 181.59 490.30C180.12 491.36 179.96 491.63 180.68 491.85C182.89 492.52 190.15 494.94 193.52 496.14C200.85 498.74 205.73 500.50 206.25 500.75C206.53 500.87 207.54 501.26 208.50 501.60C209.46 501.93 210.33 502.26 210.42 502.33C210.51 502.39 211.30 502.70 212.17 503.00C213.04 503.30 213.83 503.61 213.92 503.67C214.01 503.73 214.68 503.99 215.42 504.25C216.15 504.51 216.83 504.77 216.92 504.83C217.01 504.89 217.46 505.08 217.92 505.24C218.38 505.41 218.97 505.64 219.25 505.76C219.53 505.88 221.59 506.70 223.83 507.59C228.26 509.35 242.16 515.01 243.25 515.50C243.62 515.67 244.52 516.04 245.25 516.33C245.98 516.61 246.81 516.95 247.08 517.08C247.36 517.20 248.82 517.80 250.33 518.42C253.67 519.77 256.90 521.11 257.58 521.42C257.86 521.54 258.68 521.87 259.42 522.16C260.15 522.45 260.97 522.79 261.25 522.91C261.53 523.04 263.74 523.94 266.17 524.91C268.60 525.89 270.81 526.79 271.08 526.91C271.36 527.03 271.96 527.26 272.42 527.42C272.88 527.59 273.32 527.77 273.42 527.83C273.51 527.89 273.96 528.08 274.42 528.24C274.88 528.41 275.47 528.64 275.75 528.76C276.03 528.89 277.34 529.40 278.67 529.91C280.00 530.42 281.23 530.91 281.42 531.00C281.60 531.09 282.39 531.39 283.17 531.67C283.95 531.95 284.73 532.25 284.92 532.34C285.52 532.64 300.11 537.97 304.08 539.34C321.80 545.47 339.56 550.31 354.50 553.08C355.19 553.21 356.72 553.50 357.92 553.73C375.94 557.23 399.46 559.89 427.92 561.67C434.58 562.08 438.29 562.34 449.42 563.17C474.27 565.02 489.84 566.00 494.44 566.00C495.95 566.00 496.33 566.09 496.33 566.43C496.33 566.63 495.82 566.66 493.46 566.64C491.88 566.62 480.61 566.55 468.42 566.49ZM46.58 539.92C58.62 538.88 71.47 535.95 86.00 530.92C90.45 529.38 92.38 528.69 93.92 528.10C94.47 527.88 95.44 527.50 96.08 527.25C99.27 526.01 104.42 523.93 105.75 523.34C105.93 523.25 107.17 522.72 108.50 522.15C111.32 520.95 116.96 518.35 120.75 516.50C122.22 515.78 123.85 515.01 124.37 514.78C125.41 514.32 132.23 510.72 136.67 508.28C141.95 505.39 148.14 501.73 154.42 497.79C157.80 495.66 164.99 490.88 165.54 490.38C166.05 489.92 165.74 489.81 160.76 488.67C128.51 481.26 102.32 480.62 76.50 486.64C69.54 488.25 58.92 491.66 54.58 493.67C54.40 493.75 53.87 493.97 53.40 494.15C52.49 494.50 52.16 494.64 49.17 496.01C46.59 497.18 41.18 499.88 39.80 500.68C39.19 501.04 38.65 501.33 38.60 501.33C38.52 501.33 36.35 502.56 35.67 502.99C35.53 503.08 35.00 503.39 34.50 503.68C33.42 504.30 31.03 505.84 30.08 506.52C29.72 506.79 29.19 507.13 28.92 507.28C27.12 508.26 22.40 512.12 19.66 514.83C10.90 523.53 9.42 531.94 15.92 536.09C21.13 539.43 33.90 541.02 46.58 539.92ZM503.83 354.17C503.83 354.08 504.04 353.97 504.29 353.92C510.09 352.78 512.74 349.21 512.45 342.93C512.25 338.64 511.14 336.24 507.69 332.63C505.21 330.02 503.19 327.72 502.99 327.29C502.90 327.08 502.64 326.67 502.42 326.37C502.20 326.06 501.99 325.73 501.96 325.63C501.84 325.27 501.36 325.65 501.25 326.20C501.15 326.70 499.39 333.45 499.00 334.83C498.55 336.46 496.63 343.07 496.31 344.08C495.48 346.79 493.93 349.47 492.43 350.79C489.16 353.67 482.78 353.67 477.47 350.80C473.11 348.44 470.33 343.52 470.33 338.15C470.33 336.79 470.17 336.83 469.34 338.39C467.53 341.75 464.42 345.64 462.22 347.27C461.87 347.53 461.21 348.05 460.75 348.44C459.91 349.13 457.84 350.21 456.92 350.43C456.64 350.49 455.63 350.80 454.67 351.11C453.70 351.41 452.86 351.67 452.79 351.67C452.50 351.67 452.71 351.38 453.21 351.09C454.01 350.62 454.56 350.16 456.69 348.11C457.76 347.09 459.44 345.50 460.42 344.58C463.92 341.34 466.07 338.07 467.47 333.90C468.85 329.77 469.02 327.36 468.84 313.67C468.78 308.65 468.81 307.43 469.06 305.67C470.25 297.12 473.53 291.16 477.36 290.58C479.56 290.25 482.96 292.04 483.96 294.04C485.36 296.84 484.30 307.05 481.95 313.43C481.29 315.24 479.48 319.32 479.16 319.75C478.85 320.16 476.08 326.25 475.50 327.79C472.88 334.71 472.74 341.27 475.08 346.09C476.73 349.51 478.96 350.94 482.92 351.12C488.52 351.38 491.35 348.89 493.39 341.92C493.63 341.09 493.95 340.04 494.08 339.58C495.43 335.15 496.87 329.81 497.94 325.33C498.80 321.69 498.99 321.18 499.81 320.18C500.16 319.76 500.54 319.17 500.66 318.87C500.95 318.15 501.34 318.23 501.66 319.08C501.80 319.45 502.13 320.08 502.39 320.48C502.66 320.89 503.12 321.98 503.42 322.91C504.63 326.66 505.86 328.40 511.06 333.75C511.77 334.48 512.50 335.36 512.68 335.70C512.85 336.03 513.07 336.36 513.16 336.41C513.50 336.62 514.48 338.62 514.89 339.92C515.44 341.69 515.73 344.22 515.59 346.04C515.46 347.75 515.56 347.88 516.74 347.43C517.81 347.02 518.83 345.35 519.58 342.75C520.04 341.16 520.12 340.38 520.33 335.17C520.60 328.83 522.16 325.06 525.85 321.89C529.02 319.17 534.15 319.50 539.17 322.76C542.77 325.09 543.73 327.33 543.09 331.92C542.16 338.56 543.11 342.34 546.36 344.95C546.98 345.45 549.22 346.49 549.70 346.51C549.82 346.51 550.10 346.62 550.33 346.75C551.57 347.46 547.81 346.76 545.96 345.94C544.15 345.14 542.01 343.12 541.10 341.36C540.95 341.07 540.75 340.83 540.66 340.83C540.40 340.83 539.56 342.80 538.57 345.72C537.29 349.53 536.59 350.65 534.94 351.58C533.42 352.42 531.16 352.41 529.17 351.55C526.09 350.22 523.98 348.57 522.54 346.38C522.20 345.85 522.09 345.89 521.57 346.79C520.83 348.05 519.76 349.08 518.71 349.55C517.61 350.03 515.86 350.28 515.38 350.03C514.96 349.80 514.78 349.94 514.34 350.82C513.44 352.58 511.60 353.91 509.81 354.07C507.67 354.27 503.83 354.33 503.83 354.17ZM532.08 350.07C533.46 349.50 533.94 348.68 535.49 344.15C536.79 340.39 537.42 339.18 538.45 338.53C539.44 337.89 539.55 337.56 539.59 335.08C539.60 333.85 539.78 331.85 539.99 330.44C540.32 328.29 540.34 327.82 540.17 326.94C539.49 323.42 535.05 320.99 531.32 322.10C528.43 322.96 525.75 326.09 524.43 330.17C523.60 332.71 523.50 333.48 523.34 338.08C523.26 340.38 523.10 342.65 522.98 343.13L522.77 344.01L523.72 344.97C524.24 345.50 524.67 345.98 524.67 346.04C524.67 346.17 525.88 347.77 526.53 348.52C527.91 350.09 530.39 350.78 532.08 350.07ZM286.75 349.52C288.40 349.44 289.86 349.32 290.00 349.27C290.29 349.15 290.83 348.19 294.58 341.25C298.62 333.78 301.55 328.13 305.02 321.08C308.09 314.85 308.62 313.73 312.45 305.42C314.30 301.41 318.43 291.98 320.08 288.00C320.52 286.95 321.14 285.48 321.46 284.75C321.78 284.02 322.17 283.04 322.34 282.58C322.65 281.73 323.75 279.02 324.33 277.67C324.65 276.93 326.42 272.43 327.22 270.33C327.45 269.74 327.94 268.46 328.31 267.50C330.08 262.88 331.07 260.20 333.49 253.50C334.94 249.51 336.70 244.53 337.41 242.42C338.12 240.31 338.99 237.76 339.34 236.75C340.05 234.71 342.16 228.23 343.49 224.00C343.96 222.49 344.61 220.46 344.92 219.50C345.50 217.72 348.38 208.18 349.08 205.75C352.05 195.42 354.45 186.97 355.14 184.42C355.61 182.67 356.33 180.01 356.74 178.50C358.09 173.49 360.16 165.42 361.60 159.58C362.09 157.57 362.62 155.47 362.76 154.92C363.22 153.18 365.83 141.96 365.83 141.73C365.83 141.60 365.74 141.50 365.62 141.50C365.39 141.50 359.53 143.72 358.58 144.17C358.40 144.25 357.46 144.63 356.50 145.00C355.54 145.38 354.60 145.75 354.42 145.84C354.23 145.92 353.15 146.37 352.00 146.83C350.85 147.30 349.77 147.75 349.58 147.84C349.40 147.92 347.53 148.74 345.42 149.65C339.73 152.12 334.86 154.29 331.65 155.80C331.07 156.08 329.95 156.60 329.17 156.97C328.39 157.33 326.74 158.12 325.50 158.71C324.26 159.31 322.46 160.17 321.50 160.62C309.60 166.22 286.03 179.48 273.30 187.75C272.60 188.21 271.21 189.10 270.22 189.74C269.23 190.37 267.11 191.76 265.52 192.82C263.93 193.88 262.28 194.97 261.85 195.25C261.43 195.53 260.60 196.09 260.01 196.50C259.43 196.91 258.42 197.61 257.77 198.06C257.12 198.51 255.73 199.47 254.69 200.20C253.65 200.93 252.49 201.75 252.11 202.02C251.73 202.28 250.77 202.97 249.99 203.54C249.20 204.12 248.20 204.85 247.75 205.17C245.41 206.86 239.05 211.66 236.56 213.61C233.47 216.04 233.23 216.23 229.24 219.47C220.94 226.22 210.99 235.75 204.66 243.01C200.91 247.33 200.67 247.62 197.12 252.25C185.59 267.31 177.79 283.10 175.44 296.17C173.46 307.15 175.03 315.81 180.24 322.58C182.21 325.14 184.86 327.89 187.00 329.57C189.62 331.63 192.66 333.70 194.75 334.83C195.30 335.13 195.83 335.43 195.92 335.50C196.25 335.75 199.47 337.33 201.17 338.08C202.13 338.51 203.07 338.93 203.25 339.01C205.25 339.90 211.69 342.18 214.08 342.85C220.32 344.59 222.38 345.10 226.70 346.00C235.31 347.80 244.41 348.98 253.75 349.50C255.49 349.60 257.37 349.70 257.92 349.73C259.82 349.85 283.76 349.67 286.75 349.52ZM473.43 323.83C473.85 322.87 474.84 320.77 475.62 319.17C479.45 311.31 480.54 307.67 481.26 300.53C481.90 294.12 481.51 292.50 479.35 292.50C476.70 292.50 473.52 298.80 472.22 306.58C471.91 308.43 471.82 325.91 472.12 326.39C472.18 326.48 472.32 326.34 472.44 326.07C472.56 325.80 473.01 324.80 473.43 323.83Z"/></symbol>
+</svg>
+
+<header class="kopf">
+  <div class="klein kopf__stapel">
+    <a class="kopf__knopf" href="portfolio.html">Portfolio</a>
+    <a class="kopf__knopf" href="#termin">Termin</a>
+  </div>
+  <a class="kopf__logo" href="#start" aria-label="Elsa Cosmetics, zum Anfang"><img src="assets/elsa-logo-schwarz.svg" width="1300" height="220" alt=""></a>
+  <button type="button" class="kreis" id="nach-oben" aria-label="Nach oben"></button>
+</header>
+
+<dialog class="detail" id="detail" aria-labelledby="detail-titel-kosmetik">
+  <div class="detail__innen">
+    <div class="detail__bild"><img id="detail-bild" src="assets/img/kosmetik-geraet.webp" width="1600" height="1066" alt=""></div>
+    <div class="detail__text-huelle" style="overflow:auto;min-height:0">
+      <article class="detail__text" data-inhalt="kosmetik" data-bild="assets/img/kosmetik-geraet.webp" data-bild-alt="Gesichtsbehandlung im Studio" data-bild-pos="50% 50%">
+        <div class="detail__oben"><p class="klein">Kosmetik</p><button type="button" class="detail__zu" data-zu>Schließen <span aria-hidden="true">+</span></button></div>
+        <h3 id="detail-titel-kosmetik">Kosmetik</h3>
+        <p class="detail__lead">Deine Haut. Deine Bedürfnisse. Deine Behandlung.</p>
+        <div class="kurse">
+          <h4 class="klein kurse__titel">Gesichtsbehandlungen</h4>
+          <ul class="liste">
+            <li><span class="liste__name">Klassische Gesichtsreinigung</span><span class="liste__notiz">109&nbsp;€</span></li>
+            <li><span class="liste__name">Facial Treatment<span class="liste__zusatz">Klassische Reinigung und Aqua Facial</span></span><span class="liste__notiz">149&nbsp;€</span></li>
+            <li><span class="liste__name">Microdermabrasion<span class="liste__zusatz">Inklusive klassischer Reinigung</span></span><span class="liste__notiz">139&nbsp;€</span></li>
+            <li><span class="liste__name">Microneedling<span class="liste__zusatz">Inklusive klassischer Reinigung und Lichttherapie</span></span><span class="liste__notiz">150&nbsp;€</span></li>
+          </ul>
+        </div>
+        <div class="kurse">
+          <h4 class="klein kurse__titel">Kombi</h4>
+          <ul class="liste">
+            <li><span class="liste__name">Facial und Microneedling</span><span class="liste__notiz">189&nbsp;€</span></li>
+            <li><span class="liste__name">Facial und Microdermabrasion</span><span class="liste__notiz">169&nbsp;€</span></li>
+            <li><span class="liste__name">Microdermabrasion und Microneedling</span><span class="liste__notiz">179&nbsp;€</span></li>
+          </ul>
+        </div>
+        <div class="kurse">
+          <h4 class="klein kurse__titel">Special Treatments</h4>
+          <ul class="liste">
+            <li><span class="liste__name">ASA Peel Face Treatment<span class="liste__zusatz">Inklusive Aqua Facial und LED Lichttherapie. Paket mit 3 Sitzungen</span></span><span class="liste__notiz">400&nbsp;€</span></li>
+            <li><span class="liste__name">Immun Hydra Collagen Silk Intensive Treatment<span class="liste__zusatz">Inklusive Aqua Facial und LED Lichttherapie</span></span><span class="liste__notiz">150&nbsp;€</span></li>
+            <li><span class="liste__name">Caviar Power Imperial Age-Reducing Treatment<span class="liste__zusatz">Inklusive Aqua Facial und LED Lichttherapie</span></span><span class="liste__notiz">150&nbsp;€</span></li>
+            <li><span class="liste__name">Skin Natural Aloe Vera Hydra Boost Treatment<span class="liste__zusatz">Inklusive Aqua Facial und LED Lichttherapie</span></span><span class="liste__notiz">150&nbsp;€</span></li>
+            <li><span class="liste__name">Cell Pro Lifting Treatment<span class="liste__zusatz">Inklusive Aqua Facial und LED Lichttherapie</span></span><span class="liste__notiz">150&nbsp;€</span></li>
+          </ul>
+        </div>
+        <a class="detail__knopf" data-instagram href="https://www.instagram.com/elsaacosmetics/" target="_blank" rel="noopener">Anfrage über Instagram <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="detail__text" data-inhalt="makeup" data-bild="assets/img/makeup-abend.webp" data-bild-alt="Abend-Make-up mit Lidstrich und Lippen in Bronze" data-bild-pos="50% 30%" hidden>
+        <div class="detail__oben"><p class="klein">Make-up</p><button type="button" class="detail__zu" data-zu>Schließen <span aria-hidden="true">+</span></button></div>
+        <h3 id="detail-titel-makeup">Make-up</h3>
+        <p class="detail__lead">Dein Look für jeden Moment.</p>
+        <ul class="liste">
+          <li><span class="liste__name">Tages-Make-up</span><span class="liste__notiz">ab 50&nbsp;€</span></li>
+          <li><span class="liste__name">Abend-Make-up</span><span class="liste__notiz">ab 100&nbsp;€</span></li>
+          <li><span class="liste__name">Red Carpet Events</span><span class="liste__notiz">ab 120&nbsp;€</span></li>
+          <li><span class="liste__name">Braut-Make-up ohne Probetermin</span><span class="liste__notiz">ab 200&nbsp;€</span></li>
+          <li><span class="liste__name">Braut-Make-up mit Probetermin</span><span class="liste__notiz">ab 260&nbsp;€</span></li>
+          <li><span class="liste__name">Shootings<span class="liste__zusatz">plus Fahrtkosten</span></span><span class="liste__notiz">ab 200&nbsp;€</span></li>
+          <li><span class="liste__name">Fashion und Editorial Looks<span class="liste__zusatz">Zwei Looks inklusive</span></span><span class="liste__notiz">ab 160&nbsp;€</span></li>
+          <li><span class="liste__name">Beauty Set und Editorial<span class="liste__zusatz">Zwei Looks inklusive</span></span><span class="liste__notiz">ab 150&nbsp;€</span></li>
+          <li><span class="liste__name">Commercial und Editorial<span class="liste__zusatz">Zwei Looks inklusive</span></span><span class="liste__notiz">ab 180&nbsp;€</span></li>
+        </ul>
+        <a class="detail__knopf" data-instagram href="https://www.instagram.com/elsaacosmetics/" target="_blank" rel="noopener">Anfrage über Instagram <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="detail__text" data-inhalt="lashes" data-bild="assets/img/schulung-wimpern.webp" data-bild-alt="Gelifteter Wimpernkranz und gepflegte Augenbrauen" data-bild-pos="50% 40%" hidden>
+        <div class="detail__oben"><p class="klein">Lashes &amp; Brows</p><button type="button" class="detail__zu" data-zu>Schließen <span aria-hidden="true">+</span></button></div>
+        <h3 id="detail-titel-lashes">Lashes &amp; Brows</h3>
+        <ul class="liste">
+          <li><span class="liste__name">Korean Lash Lifting</span><span class="liste__notiz">79&nbsp;€</span></li>
+          <li><span class="liste__name">Brow Lifting</span><span class="liste__notiz">59&nbsp;€</span></li>
+          <li><span class="liste__name">Lash Lifting</span><span class="liste__notiz">59&nbsp;€</span></li>
+          <li><span class="liste__name">Brow &amp; Lash Lift</span><span class="liste__notiz">99&nbsp;€</span></li>
+        </ul>
+        <a class="detail__knopf" data-instagram href="https://www.instagram.com/elsaacosmetics/" target="_blank" rel="noopener">Anfrage über Instagram <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="detail__text" data-inhalt="schulungen" data-bild="assets/img/schulung-wimpern.webp" data-bild-alt="Gelifteter Wimpernkranz und gepflegte Augenbrauen, mit Nahaufnahme des Auges" data-bild-pos="50% 40%" hidden>
+        <div class="detail__oben"><p class="klein">Beauty Schulungen</p><button type="button" class="detail__zu" data-zu>Schließen <span aria-hidden="true">+</span></button></div>
+        <h3 id="detail-titel-schulungen">Beauty Schulungen</h3>
+        <p class="detail__lead">Auf Anfrage.</p>
+        <p class="kurse__hinweis">Alle Beauty Schulungen finden ausschließlich in der Anwar Beauty Lounge und der Glow Art Academie statt.</p>
+        <div class="kurse">
+          <h4 class="klein kurse__titel">Lash und Brow</h4>
+          <ul class="liste liste--kurse">
+          <li><span class="liste__name">Korean Lash Lifting Training</span></li>
+          <li><span class="liste__name">Lash Lifting Training</span></li>
+          <li><span class="liste__name">Brow Lamination Training</span></li>
+          <li><span class="liste__name">Brow &amp; Lash Lifting Training</span></li>
+          </ul>
+        </div>
+        <div class="kurse">
+          <h4 class="klein kurse__titel">Kosmetik Training</h4>
+          <p class="kurse__hinweis">Weiterbildung. Nur für Kosmetiker mit Ausbildung und Zeugnis geeignet.</p>
+          <ul class="liste liste--kurse">
+          <li><span class="liste__name">Klassische Reinigung</span></li>
+          <li><span class="liste__name">Facial Treatment Training</span></li>
+          <li><span class="liste__name">Microneedling Training</span></li>
+          <li><span class="liste__name">Microdermabrasion</span></li>
+          </ul>
+        </div>
+        <div class="kurse">
+          <h4 class="klein kurse__titel">Ausbildung</h4>
+          <ul class="liste liste--kurse">
+          <li><span class="liste__name">6-monatiges Kosmetik Training</span><span class="liste__notiz">Geeignet für Anfänger, die in der Kosmetikbranche anfangen wollen. Inklusive anerkanntem Fachkosmetik-Zeugnis sowie 4 Trainings-Zertifikaten.</span></li>
+          </ul>
+        </div>
+        <div class="kurse">
+          <h4 class="klein kurse__titel">Make-up Artist Workshops</h4>
+          <ul class="liste liste--kurse">
+          <li><span class="liste__name">5 Tage Intensiv-Workshop</span><span class="liste__notiz">Geeignet für Make-up Artists, die neue Techniken lernen möchten.</span></li>
+          <li><span class="liste__name">Pro Intense Workshop (3 Tage)</span><span class="liste__notiz">Geeignet für Make-up Artists, die ihre Arbeit perfektionieren wollen.</span></li>
+          <li><span class="liste__name">6-monatiger Workshop</span><span class="liste__notiz">Geeignet für Anfänger ohne Make-up-Erfahrung. Alles über Skin Prep, Theorie und praktische Aufgaben wird erlernt. Inklusive Möglichkeit für Shootings und Portfolio-Aufbau sowie Erfahrungen auf Fashion Shows und internationalen Fashion Weeks.</span></li>
+          </ul>
+        </div>
+        <a class="detail__knopf" data-instagram href="https://www.instagram.com/elsaacosmetics/" target="_blank" rel="noopener">Anfrage über Instagram <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</dialog>
+
+<main id="inhalt">
+  <!-- 1 · Kopf: nur das Glanz-Logo aus Entwurf 1, mittig auf der Spiegelfläche, läuft unten ins Steingrau aus -->
+  <section id="start" class="titel">
+    <div class="titel__licht" aria-hidden="true"></div>
+    <h1 class="nur-vorleser">Elsa Cosmetics, Make-up Artist und Kosmetik in Leverkusen</h1>
+    <div class="titel__marke">
+      <div class="marke" id="marke-titel">
+        <div class="marke__boden" aria-hidden="true"></div>
+        <img src="assets/elsa-logo-glanz.svg" width="1300" height="220" alt="Elsa Cosmetics. Where beauty becomes art.">
+        <div class="marke__schimmer" aria-hidden="true"></div>
       </div>
     </div>
-    <p class="bald" lang="en">Coming soon</p>
-    <p class="zeile"><span>Make-up, Kosmetik und Beauty Schulungen</span> <span>in Leverkusen</span></p>
-    <nav class="sozial" aria-label="Elsa Cosmetics in sozialen Netzwerken">
-      <a href="https://www.instagram.com/elsaacosmetics/" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@elsaacosmetics" rel="noopener">TikTok</a>
-    </nav>
-  </div>
-  <nav class="fuss" aria-label="Rechtliches">
-    <a href="impressum.html">Impressum</a>
-    <a href="datenschutz.html">Datenschutz</a>
-  </nav>
+  </section>
+
+  <!-- 2 · Drei Kacheln, mittig. Ein Klick lässt die Kachel zur großen Karte wachsen. -->
+  <section id="angebot" class="angebot" data-sc-act="flow">
+    <div class="angebot__kopf" data-sc-in>
+      <p class="klein">Leistungen</p>
+    </div>
+    <ul class="kacheln" data-sc-in data-sc-stagger="90">
+      <li><button type="button" class="kachel" data-detail="kosmetik" aria-haspopup="dialog" aria-label="Kosmetik, mehr erfahren">
+        <span class="kachel__rahmen"><img src="assets/img/kosmetik-ruhe.webp" srcset="assets/img/kosmetik-ruhe-m.webp 900w, assets/img/kosmetik-ruhe.webp 1600w" sizes="(max-width: 760px) 92vw, 25rem" width="1600" height="1066" alt="Gesichtsbehandlung, Kundin mit geschlossenen Augen" style="object-position:40% 50%"><span class="kachel__mehr klein"><span>Mehr erfahren</span><span class="kachel__plus" aria-hidden="true">+</span></span></span>
+        <span class="kachel__name">Kosmetik</span>
+      </button></li>
+      <li><button type="button" class="kachel" data-detail="makeup" aria-haspopup="dialog" aria-label="Make-up, mehr erfahren">
+        <span class="kachel__rahmen"><img src="assets/img/makeup-natuerlich.webp" srcset="assets/img/makeup-natuerlich-m.webp 720w, assets/img/makeup-natuerlich.webp 1200w" sizes="(max-width: 760px) 92vw, 25rem" width="1200" height="1800" alt="Natürliches Make-up mit Glanz auf Wange und Lippen" style="object-position:50% 40%"><span class="kachel__mehr klein"><span>Mehr erfahren</span><span class="kachel__plus" aria-hidden="true">+</span></span></span>
+        <span class="kachel__name">Make-up</span>
+      </button></li>
+      <li><button type="button" class="kachel" data-detail="lashes" aria-haspopup="dialog" aria-label="Lashes &amp; Brows, mehr erfahren">
+        <span class="kachel__rahmen"><img src="assets/img/schulung-wimpern.webp" sizes="(max-width: 760px) 92vw, 19rem" alt="Gelifteter Wimpernkranz und gepflegte Augenbrauen" style="object-position:50% 40%"><span class="kachel__mehr klein"><span>Mehr erfahren</span><span class="kachel__plus" aria-hidden="true">+</span></span></span>
+        <span class="kachel__name">Lashes &amp; Brows</span>
+      </button></li>
+      <li><button type="button" class="kachel" data-detail="schulungen" aria-haspopup="dialog" aria-label="Beauty Schulungen, mehr erfahren">
+        <span class="kachel__rahmen"><img src="assets/img/schulung-brauen.webp" srcset="assets/img/schulung-brauen-m.webp 720w, assets/img/schulung-brauen.webp 1213w" sizes="(max-width: 760px) 92vw, 25rem" width="1213" height="1296" alt="Augenbrauen werden mit einem Bürstchen in Form gebracht" style="object-position:45% 50%"><span class="kachel__mehr klein"><span>Mehr erfahren</span><span class="kachel__plus" aria-hidden="true">+</span></span></span>
+        <span class="kachel__name">Beauty Schulungen</span>
+      </button></li>
+    </ul>
+  </section>
+
+  <!-- 2 · Der erste große Satz. Zeilen gleiten von unten in die Maske. -->
+  <section class="satz" data-sc-act="flow">
+    <p class="satz__text" lang="en" data-sc-cue="0.28 1 0.2 0.02" data-sc-kinetic="lines">where beauty becomes art.</p>
+  </section>
+
+  <!-- 3 · Raster: kleines Foto links, Blöcke rechts -->
+  <section id="ueber-mich" class="raster" data-sc-act="flow">
+    <figure class="raster__bild" data-sc-reveal="up" data-sc-reveal-at="0.04 0.2">
+      <img src="assets/img/elsa-portrait-kuehl.webp" srcset="assets/img/elsa-portrait-kuehl-m.webp 720w, assets/img/elsa-portrait-kuehl.webp 1340w" sizes="(max-width: 760px) 64vw, 25vw" width="1340" height="1674" alt="Elsa, Fachkosmetikerin und Make-up Artistin" loading="lazy">
+    </figure>
+    <div class="raster__bloecke">
+      <div class="block" data-sc-in data-sc-stagger="60">
+        <h2 class="klein">Über mich</h2>
+        <div>
+          <p class="block__lead">Elsa. Fachkosmetikerin und Make-up Artistin.</p>
+          <div class="block__text">
+            <p>Die Faszination für Schönheit, Ästhetik und die Welt der Kosmetik begleitet mich bereits seit meiner Kindheit. Was einst als großer Traum begann, ist heute meine berufliche Leidenschaft: die Verbindung aus professioneller Hautpflege und kreativem Make-up.</p>
+            <p>Im Laufe meiner Laufbahn durfte ich vielseitige Erfahrungen sammeln und unter anderem bei der Milan Fashion Week sowie bei Shootings mit professionellen Fotografen und Models mitwirken. Gleichzeitig ist es mir wichtig, mich auch im Kosmetikbereich kontinuierlich weiterzuentwickeln. Durch regelmäßige Weiterbildungen erweitere ich mein Fachwissen und lerne innovative Behandlungsmethoden sowie moderne Techniken kennen, um stets auf dem neuesten Stand zu bleiben.</p>
+            <p>Bei meiner Arbeit lege ich großen Wert auf Präzision, Qualität und eine individuelle Betreuung. Mit Fachwissen, Kreativität und viel Hingabe möchte ich besondere Ergebnisse schaffen und jedem Besuch eine persönliche Note verleihen.</p>
+          </div>
+        </div>
+      </div>
+      <div class="block" data-sc-in data-sc-stagger="60">
+        <h2 class="klein">Haltung</h2>
+        <blockquote class="haltung"><p style="margin:0">„Ich erkenne die individuellen Bedürfnisse und bringe die natürliche Schönheit jedes Menschen zum Strahlen.“</p></blockquote>
+      </div>
+      <div class="block" id="leistungen" data-sc-in data-sc-stagger="50">
+        <h2 class="klein">Leistungen im Überblick</h2>
+        <ol class="liste">
+          <li><span class="liste__name">Kosmetikbehandlungen</span><span class="liste__notiz">Individuell abgestimmt auf deine Haut</span></li>
+          <li><span class="liste__name">Make-up für jeden Anlass</span><span class="liste__notiz">Tages- und <span class="ganz">Abend-Make-up</span>, besondere Anlässe</span></li>
+          <li><span class="liste__name">Braut-Make-up</span><span class="liste__notiz">Mit oder ohne Probetermin</span></li>
+          <li><span class="liste__name">Lashes &amp; Brows</span><span class="liste__notiz">Wimpern und Augenbrauen</span></li>
+          <li><span class="liste__name">Beauty Schulungen</span><span class="liste__notiz">Workshops, Techniken, Training</span></li>
+          <li><span class="liste__name">Fashion und Editorial</span><span class="liste__notiz">High Fashion, Trends, kreative <span class="ganz">Make-up-Looks</span></span></li>
+          <li><span class="liste__name">Commercial</span><span class="liste__notiz">Werbung, Kampagnen, Fotoshootings</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Der zweite Satz, rechts. -->
+  <section class="satz satz--rechts" data-sc-act="flow">
+    <p class="satz__text" data-sc-cue="0.26 1 0.2 0.02" data-sc-kinetic="lines">jede haut ist anders. für jeden anlass der passende look.</p>
+  </section>
+
+  <!-- 5 · Schluss: die Unterschrift wird fertig und steht über dem Kontaktteil. Höhepunkt. -->
+  <section id="termin" class="schluss" data-sc-act="pin" data-sc-span="2.4">
+    <div class="schluss__buehne" data-sc-stage>
+      <div class="schluss__platz" id="unterschrift-platz">
+        <svg viewBox="0 0 639.83 569.50" preserveAspectRatio="xMinYMid meet" role="img" aria-label="Unterschrift: Elsa"><use href="#elsa-zug"/></svg>
+      </div>
+      <div class="schluss__inhalt" data-sc-cue="0 1 0 0">
+        <h2 class="schluss__titel">lass uns deinen look finden.</h2>
+        <div class="schluss__rechts">
+          <p>Termine und Anfragen laufen über Instagram. Schreib mir einfach eine Nachricht, ich melde mich bei dir.</p>
+          <ul class="kontakt">
+            <li><span class="klein">Instagram</span><a data-instagram href="https://www.instagram.com/elsaacosmetics/" target="_blank" rel="noopener">@elsaacosmetics</a></li>
+            <li><span class="klein">TikTok</span><a href="https://www.tiktok.com/@elsaacosmetics" rel="noopener">@elsaacosmetics</a></li>
+          </ul>
+        </div>
+      </div>
+      <footer class="fuss klein">
+        <span>© 2026 Elsa Cosmetics · Leverkusen</span>
+        <a href="impressum.html">Impressum</a>
+        <a href="datenschutz.html">Datenschutz</a>
+      </footer>
+    </div>
+  </section>
 </main>
 
 <script>
-/* Kinoreifer Auftakt: Dunkel, Silberstaub, ein Lichtstrahl legt das Logo von links nach rechts frei,
-   Spiegelung auf dem Boden, ein Glanz läuft darüber, dann "Coming soon". Danach ruhiges Leben:
-   Staub treibt, Glanz alle paar Sekunden, Licht und Logo folgen sanft dem Zeiger. Keine Bibliothek. */
+/* Ruhige Fassung vor dem Start des Motors: Start und Schluss werden normale Abschnitte. */
+(function () {
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('bewegt'); return; }
+  ['termin'].forEach(function (id) {
+    var s = document.getElementById(id);
+    s.setAttribute('data-sc-act', 'flow'); s.removeAttribute('data-sc-span');
+    var b = s.querySelector('[data-sc-stage]'); if (b) b.removeAttribute('data-sc-stage');
+  });
+  var schluss = document.querySelector('.schluss__buehne'); schluss.style.minHeight = '100svh';
+})();
+</script>
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Seiteneigener Code: Kopf, Kacheln, Farbfluss, Signatur "Die Unterschrift". Der Motor bleibt unverändert. */
 (function () {
   var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var wurzel = document.documentElement;
-  function klemme(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-  function weich(t) { t = klemme(t); return t * t * (3 - 2 * t); }
-  function aus(t) { t = klemme(t); return 1 - Math.pow(1 - t, 3); }
-  function setz(n, v) { wurzel.style.setProperty(n, v.toFixed(4)); }
-  function abschnitt(t, a, b) { return (t - a) / (b - a); }
+  function klemme(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function weich(t) { t = klemme(t, 0, 1); return t * t * (3 - 2 * t); }
 
-  /* Silberstaub */
-  var cv = document.getElementById('staub'), cx = cv.getContext('2d'), teile = [], dpr = 1, W = 0, H = 0;
-  function groesse() {
-    dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(Math.min(110, W * H / 14000));
-    teile = []; for (var i = 0; i < n; i++) teile.push(neu(true));
-  }
-  function neu(irgendwo) {
-    return { x: Math.random() * W, y: irgendwo ? Math.random() * H : H + 10, r: 0.3 + Math.random() * 1.3, a: 0.08 + Math.random() * 0.45,
-      vx: (Math.random() - 0.5) * 0.12, vy: -(0.05 + Math.random() * 0.22), p: Math.random() * Math.PI * 2 };
-  }
-  function staub(sichtbar) {
-    cx.clearRect(0, 0, W, H);
-    for (var i = 0; i < teile.length; i++) {
-      var s = teile[i];
-      if (!ruhig) { s.x += s.vx; s.y += s.vy; s.p += 0.02; if (s.y < -10 || s.x < -10 || s.x > W + 10) teile[i] = s = neu(false); }
-      var flackern = 0.6 + 0.4 * Math.sin(s.p);
-      cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      cx.fillStyle = 'rgba(220,226,234,' + (s.a * flackern * sichtbar).toFixed(3) + ')'; cx.fill();
-    }
-  }
-  groesse(); addEventListener('resize', groesse);
+  /* ---------- Fließender Grund: Seitenfortschritt als --sy ---------- */
+  var wurzel = document.documentElement, syGeplant = false;
+  function syNeu() { syGeplant = false; var max = Math.max(1, wurzel.scrollHeight - innerHeight); wurzel.style.setProperty('--sy', (klemme(scrollY / max, 0, 1)).toFixed(3)); }
+  addEventListener('scroll', function () { if (!syGeplant) { syGeplant = true; requestAnimationFrame(syNeu); } }, { passive: true });
+  addEventListener('resize', syNeu); syNeu();
 
-  /* Zeiger: Licht und Logo folgen sanft */
+  /* ---------- Nach oben ---------- */
+  document.getElementById('nach-oben').addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' });
+  });
+
+  /* ---------- Kopf aus Entwurf 1: Licht folgt dem Zeiger, Schimmer läuft einmal, dann mit dem Scrollen ---------- */
+  var titelEl = document.getElementById('start');
+  var schimmer = document.querySelector('#marke-titel .marke__schimmer');
+  var kopf = document.querySelector('.kopf');
+  var start = performance.now();
   if (!ruhig && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    addEventListener('pointermove', function (e) { setz('--lx', e.clientX / innerWidth - 0.5); setz('--ly', e.clientY / innerHeight - 0.5); });
+    titelEl.addEventListener('pointermove', function (e) {
+      titelEl.style.setProperty('--lx', ((e.clientX / innerWidth) - 0.5).toFixed(3));
+      titelEl.style.setProperty('--ly', ((e.clientY / innerHeight) - 0.5).toFixed(3));
+    });
+  }
+  function titelZeichnen(jetzt) {
+    var lauf = klemme((jetzt - start - 500) / 1800, 0, 1);
+    var sc = klemme(scrollY / (innerHeight * 0.9), 0, 1);
+    schimmer.style.setProperty('--schimmer', (lauf < 1 ? weich(lauf) : 1 - weich(sc)).toFixed(4));
+  }
+  var titelLogo = titelEl.querySelector('.marke img');
+  function kopfPruefen() { kopf.classList.toggle('ist-fest', titelLogo.getBoundingClientRect().bottom < 90); }
+  kopfPruefen(); addEventListener('scroll', kopfPruefen, { passive: true });
+
+  /* ---------- Drei Kacheln: ein Klick lässt die Kachel zur großen Karte wachsen ---------- */
+  var detail = document.getElementById('detail');
+  var detailBild = document.getElementById('detail-bild');
+  var artikel = Array.prototype.slice.call(detail.querySelectorAll('[data-inhalt]'));
+  var quelle = null, zuGehtGerade = false;
+  var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+  function ausschnitt(kachel) {
+    var r = kachel.querySelector('.kachel__rahmen').getBoundingClientRect(), d = detail.getBoundingClientRect();
+    return 'inset(' + Math.max(0, r.top - d.top).toFixed(1) + 'px ' + Math.max(0, d.right - r.right).toFixed(1) + 'px ' + Math.max(0, d.bottom - r.bottom).toFixed(1) + 'px ' + Math.max(0, r.left - d.left).toFixed(1) + 'px)';
+  }
+  function oeffnen(kachel) {
+    quelle = kachel;
+    var name = kachel.getAttribute('data-detail'), aktiv;
+    artikel.forEach(function (a) { var an = a.getAttribute('data-inhalt') === name; a.hidden = !an; if (an) aktiv = a; });
+    detailBild.src = aktiv.getAttribute('data-bild'); detailBild.alt = aktiv.getAttribute('data-bild-alt');
+    detailBild.style.objectPosition = aktiv.getAttribute('data-bild-pos');
+    detail.setAttribute('aria-labelledby', aktiv.querySelector('h3').id);
+    detail.showModal();
+    document.documentElement.style.overflow = 'hidden';
+    if (!ruhig) {
+      detail.animate([{ clipPath: ausschnitt(kachel) }, { clipPath: 'inset(0px 0px 0px 0px)' }], { duration: 620, easing: EASE });
+    }
+    requestAnimationFrame(function () { detail.classList.add('ist-offen'); });
+    aktiv.querySelector('[data-zu]').focus({ preventScroll: true });
+  }
+  function schliessen(danach) {
+    if (!detail.open || zuGehtGerade) return;
+    zuGehtGerade = true;
+    detail.classList.remove('ist-offen');
+    function fertig() {
+      detail.close(); zuGehtGerade = false;
+      document.documentElement.style.overflow = '';
+      if (danach) danach(); else if (quelle) quelle.focus({ preventScroll: true });
+    }
+    if (ruhig) { fertig(); return; }
+    var anim = detail.animate([{ clipPath: 'inset(0px 0px 0px 0px)' }, { clipPath: ausschnitt(quelle) }], { duration: 420, easing: EASE, fill: 'forwards' });
+    anim.onfinish = function () { fertig(); anim.cancel(); };
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.kachel'), function (k) { k.addEventListener('click', function () { oeffnen(k); }); });
+  detail.addEventListener('cancel', function (e) { e.preventDefault(); schliessen(); });
+  detail.addEventListener('click', function (e) {
+    if (e.target === detail) { schliessen(); return; }
+    if (e.target.closest('[data-zu]')) { schliessen(); return; }
+    var sprung = e.target.closest('[data-zu-sprung]');
+    if (sprung) { e.preventDefault(); schliessen(function () { document.querySelector(sprung.getAttribute('href')).scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth' }); }); }
+  });
+
+  /* ---------- Anfragen nur über Instagram ----------
+     Am Handy öffnet der Link direkt den Chat mit Elsa (ig.me, offizieller Meta-Link).
+     Am Laptop öffnet er das Profil, weil ig.me im Browser laut Meta nicht unterstützt wird. */
+  if (window.matchMedia('(pointer: coarse)').matches) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-instagram]'), function (a) { a.href = 'https://ig.me/m/elsaacosmetics'; });
   }
 
-  var start = null;
-  function bild(jetzt) {
-    if (start === null) start = jetzt;
-    var t = ruhig ? 99 : (jetzt - start) / 1000;
-    setz('--auf', weich(abschnitt(t, 0.2, 2.4)));
-    var r = weich(abschnitt(t, 0.8, 3.4)); setz('--r', r);
-    setz('--st', r > 0 && r < 1 ? Math.min(1, Math.sin(r * Math.PI) * 1.6) : 0);
-    setz('--h', aus(abschnitt(t, 2.2, 4.0)));
-    setz('--sp', weich(abschnitt(t, 2.8, 4.6)));
-    // Glanz: einmal nach dem Freilegen, dann alle 9 Sekunden
-    var g = t < 3.6 ? 0 : ((t - 3.6) % 9) / 1.8; setz('--g', ruhig ? 0 : klemme(g));
-    setz('--b', aus(abschnitt(t, 4.3, 5.8)));
-    setz('--z', weich(abschnitt(t, 5.2, 6.6)));
-    staub(ruhig ? 1 : weich(abschnitt(t, 0, 2)));
-    if (!ruhig) requestAnimationFrame(bild);
+  /* ---------- Signatur: Die Unterschrift ----------
+     Im angehefteten Schluss schreibt sich "Elsa" in Schreibschrift von links nach rechts über dem Kontaktteil,
+     als würde Elsa die Seite gerade unterschreiben. Danach steht sie ruhig. */
+  var platzSvg = document.querySelector('#unterschrift-platz svg');
+  var schluss = document.getElementById('termin');
+  var schlussOben = 1, weg = 1;
+  function platzMessen() {
+    schlussOben = schluss.getBoundingClientRect().top + scrollY;
+    weg = Math.max(1, schluss.offsetHeight - innerHeight);
   }
+  function unterschreiben() {
+    var p = klemme((scrollY - schlussOben) / weg, 0, 1);
+    var w = weich(p / 0.7);
+    platzSvg.style.setProperty('--w', (w * 100).toFixed(2));
+    platzSvg.setAttribute('data-sc-verify-state', 'w' + Math.round(w * 40));
+    platzSvg.setAttribute('data-sc-verify-hold', p >= 0.75 ? 'true' : 'false');
+  }
+
+  if (ruhig) return;
+  platzMessen();
+  addEventListener('resize', platzMessen); addEventListener('load', platzMessen);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(platzMessen);
+  function bild(jetzt) { titelZeichnen(jetzt); requestAnimationFrame(bild); }
   requestAnimationFrame(bild);
 })();
 </script>

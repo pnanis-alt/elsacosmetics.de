@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portfolio · Elsa Cosmetics</title>
+<meta name="description" content="Portfolio von Elsa Cosmetics: Fashion, Make-up, Braut, Kosmetik und Schulungen in Leverkusen.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23111215'/><text x='16' y='23' font-family='serif' font-size='19' fill='%23E6E9ED' text-anchor='middle'>E</text></svg>">
+<link rel="preload" href="assets/fonts/Jost.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face { font-family: "Jost"; src: url(assets/fonts/Jost.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+  :root {
+    --grund: #DADCDE; --grund-2: #D7D5D9; --grund-hell: #E7E8EA;
+    --tinte: #111215; --tinte-weich: #3A3D42; --haar: rgb(17 18 21 / 0.22);
+    --kopf: 84px; --rand: clamp(18px, 2.4vw, 40px);
+    --weich: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--grund); }
+  body { margin: 0; background: transparent; color: var(--tinte); font-family: "Jost", "Futura", system-ui, sans-serif; font-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  /* Gleicher fließender Grund wie auf der Startseite: Nebelblau oben, Flieder fließt mit dem Scrollen ein */
+  body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(60vmax 50vmax at calc(18% + var(--sy, 0) * 30%) calc(22% + var(--sy, 0) * 20%), rgb(231 232 234 / 0.85), rgb(231 232 234 / 0) 70%),
+      radial-gradient(55vmax 45vmax at calc(88% - var(--sy, 0) * 25%) 82%, rgb(215 213 217 / calc(0.35 + var(--sy, 0) * 0.55)), rgb(215 213 217 / 0) 70%),
+      linear-gradient(165deg, var(--grund) 0%, color-mix(in oklab, var(--grund) calc(100% - var(--sy, 0) * 60%), var(--grund-2)) 55%, var(--grund-2) 120%);
+    animation: fliessen 38s ease-in-out infinite alternate; }
+  @keyframes fliessen { from { transform: scale(1); } to { transform: scale(1.08) translate3d(-2%, 1.5%, 0); } }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .klein { font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; line-height: 1.4; font-weight: 450; margin: 0; }
+  .luecke { background: #FFF3C4; color: #3A2F00; padding: 0 4px; text-transform: none; letter-spacing: 0; }
+
+  /* Kopfzeile wie auf der Startseite: Portfolio und Termin links, Logo mittig, Kreis rechts */
+  .kopf { position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: var(--kopf); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); column-gap: clamp(18px, 3vw, 48px); align-items: center; padding: 0 var(--rand);
+    background: rgb(218 220 222 / 0.72); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); box-shadow: 0 1px 0 var(--haar); }
+  .kopf__stapel { display: grid; justify-items: start; justify-self: start; }
+  .kopf__knopf { all: unset; cursor: pointer; display: inline-block; min-height: 20px; color: var(--tinte); text-decoration: none; background-image: linear-gradient(currentColor, currentColor); background-size: 0 1px; background-repeat: no-repeat; background-position: 0 100%; transition: background-size 180ms var(--weich); }
+  .kopf__knopf[aria-current="page"] { background-size: 100% 1px; }
+  .kopf__knopf:focus-visible, .kopf__logo:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; }
+  @media (hover: hover) and (pointer: fine) { .kopf__knopf:hover { background-size: 100% 1px; } }
+  .kopf__logo img { height: 40px; width: auto; }
+  .kreis { all: unset; cursor: pointer; justify-self: end; width: 44px; height: 44px; border-radius: 50%; box-sizing: border-box; border: 1px solid var(--tinte); display: grid; place-items: center; transition: transform 160ms var(--weich); }
+  .kreis::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--tinte); transition: transform 160ms var(--weich); }
+  @media (hover: hover) and (pointer: fine) { .kreis:hover::after { transform: translateY(-5px); } }
+  .kreis:active { transform: scale(0.97); }
+  .kreis:focus-visible { outline: 2px solid var(--tinte); outline-offset: 3px; }
+
+  /* Kopf der Seite */
+  .einstieg { padding: calc(var(--kopf) + 9vh) var(--rand) 5vh; display: grid; gap: 22px; justify-items: center; text-align: center; }
+  .einstieg h1 { margin: 0; font-weight: 300; font-size: clamp(3rem, 8vw, 8.4rem); line-height: 0.95; letter-spacing: -0.045em; }
+  .einstieg p { margin: 0; max-width: 46ch; color: var(--tinte-weich); }
+
+  /* Das Raster: Spalten wie eine Mappe, Hoch- und Querformate gemischt */
+  /* Mappe: ohne Skript Spalten von oben nach unten. Mit Skript werden die Fotos der Reihe nach immer in die kürzeste Spalte gelegt,
+     so bleibt die gemischte Reihenfolge auch quer erhalten und dasselbe Model steht nie neben oder unter sich selbst. */
+  .werke { margin: 0 auto; padding: 2vh var(--rand) 12vh; max-width: 110rem; --spalt: clamp(14px, 1.8vw, 28px); }
+  .werke__liste { list-style: none; margin: 0; padding: 0; columns: 3 18rem; column-gap: var(--spalt); }
+  .werke--js { display: flex; align-items: flex-start; gap: var(--spalt); }
+  .spalte { flex: 1 1 0; min-width: 0; list-style: none; margin: 0; padding: 0; }
+  .werk { break-inside: avoid; margin: 0 0 clamp(18px, 2.4vw, 34px); opacity: 1; transform: none; transition: opacity 420ms var(--weich), transform 520ms var(--weich); }
+  .werk[hidden] { display: none; }
+  .werk__knopf { all: unset; cursor: zoom-in; display: grid; gap: 9px; width: 100%; }
+  .werk__rahmen { position: relative; overflow: hidden; background: #A6AAAF; }
+  .werk__rahmen img { width: 100%; height: auto; transition: transform 700ms var(--weich); }
+  @media (hover: hover) and (pointer: fine) { .werk__knopf:hover .werk__rahmen img { transform: scale(1.04); } }
+  .werk__knopf:focus-visible { outline: 2px solid var(--tinte); outline-offset: 5px; }
+
+  /* Großansicht */
+  .gross { padding: 0; border: 0; margin: 0; width: 100vw; height: 100svh; max-width: none; max-height: none; background: transparent; color: #F2F4F6; overflow: hidden; }
+  .gross::backdrop { background: rgb(17 18 21 / 0); transition: background-color 300ms var(--weich); }
+  .gross.ist-offen::backdrop { background: rgb(17 18 21 / 0.92); }
+  .gross__innen { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 16px var(--rand) calc(18px + env(safe-area-inset-bottom)); gap: 14px; }
+  .gross__oben, .gross__unten { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .gross__bild { min-height: 0; display: grid; place-items: center; }
+  .gross__bild img { max-width: 100%; max-height: calc(100svh - 150px - env(safe-area-inset-bottom)); width: auto; height: auto; object-fit: contain; opacity: 0; transform: scale(0.97); transition: opacity 320ms var(--weich), transform 420ms var(--weich); }
+  .gross.ist-offen .gross__bild img.ist-da { opacity: 1; transform: none; }
+  .gross button { all: unset; cursor: pointer; min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 0.72rem; letter-spacing: 0.09em; text-transform: uppercase; color: #F2F4F6; }
+  .gross button:focus-visible { outline: 2px solid #F2F4F6; outline-offset: 3px; }
+  .gross__pfeil { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgb(242 244 246 / 0.5); font-size: 18px; }
+  .gross__text { color: #C9CDD3; }
+
+  .fuss { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 26px; padding: 18px var(--rand) calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--haar); color: var(--tinte-weich); }
+  .fuss nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+  .fuss a { color: var(--tinte); }
+
+  @media (max-width: 760px) {
+    :root { --kopf: 70px; }
+    .kopf { column-gap: 10px; }
+    .kopf__logo img { height: 26px; }
+    .kopf__knopf { min-height: 22px; display: inline-flex; align-items: center; }
+    .einstieg { padding-top: calc(var(--kopf) + 6vh); }
+    .werke { --spalt: 12px; }
+    .werke__liste { columns: 2; }
+    .werk { margin-bottom: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body::before { animation: none; }
+    .werk, .werk__rahmen img, .gross__bild img, .gross::backdrop { transition: none; }
+  }
+</style>
+</head>
+<body>
+<a href="#werke" style="position:absolute;left:-999px;top:8px;z-index:99;background:#111215;color:#fff;padding:10px 14px" onfocus="this.style.left='8px'" onblur="this.style.left='-999px'">Zu den Fotos springen</a>
+
+<header class="kopf">
+  <div class="klein kopf__stapel">
+    <a class="kopf__knopf" href="portfolio.html" aria-current="page">Portfolio</a>
+    <a class="kopf__knopf" href="index.html#termin">Termin</a>
+  </div>
+  <a class="kopf__logo" href="index.html" aria-label="Elsa Cosmetics, zur Startseite"><img src="assets/elsa-logo-schwarz.svg" width="1300" height="220" alt=""></a>
+  <button type="button" class="kreis" id="nach-oben" aria-label="Nach oben"></button>
+</header>
+
+<main>
+  <section class="einstieg">
+    <p class="klein">Portfolio</p>
+    <h1>Arbeiten</h1>
+    <p>Fashion Weeks, Shootings, Bräute und Kosmetik im Studio.</p>
+  </section>
+
+  <div class="werke" id="werke">
+  <ul class="werke__liste">
+      <li class="werk" data-modell="i"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-25.webp" aria-label="Foto 1 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-25-m.webp" srcset="assets/img/portfolio/portfolio-25-m.webp 720w, assets/img/portfolio/portfolio-25.webp 1206w" sizes="(max-width: 760px) 46vw, 30vw" width="1206" height="1599" alt="Brautmode: Haarschmuck aus Steinen, Fächer mit Kirschblüten" loading="eager"></span></button></li>
+      <li class="werk" data-modell="h"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-20.webp" aria-label="Foto 2 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-20-m.webp" srcset="assets/img/portfolio/portfolio-20-m.webp 720w, assets/img/portfolio/portfolio-20.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Editorial: Perlen im Gesicht und im Haar" loading="eager"></span></button></li>
+      <li class="werk" data-modell="a"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-01.webp" aria-label="Foto 3 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-01-m.webp" srcset="assets/img/portfolio/portfolio-01-m.webp 720w, assets/img/portfolio/portfolio-01.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Make-up: Porträt mit dunklem Haar vor schwarzem Hintergrund, Hand am Kinn" loading="eager"></span></button></li>
+      <li class="werk" data-modell="f"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-12.webp" aria-label="Foto 4 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-12-m.webp" srcset="assets/img/portfolio/portfolio-12-m.webp 720w, assets/img/portfolio/portfolio-12.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Beauty-Shooting: Hand an der Wange, frische Haut" loading="eager"></span></button></li>
+      <li class="werk" data-modell="b"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-02.webp" aria-label="Foto 5 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-02-m.webp" srcset="assets/img/portfolio/portfolio-02-m.webp 720w, assets/img/portfolio/portfolio-02.webp 1350w" sizes="(max-width: 760px) 46vw, 30vw" width="1350" height="1800" alt="Make-up: Frau mit geschlossenen Augen, grafischer Lidstrich, dunkle Glitzerwand" loading="eager"></span></button></li>
+      <li class="werk" data-modell="h"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-19.webp" aria-label="Foto 6 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-19-m.webp" srcset="assets/img/portfolio/portfolio-19-m.webp 720w, assets/img/portfolio/portfolio-19.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Editorial: Frau mit Brille, Bronze-Lidschatten und gemalten Sommersprossen" loading="eager"></span></button></li>
+      <li class="werk" data-modell="c"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-06.webp" aria-label="Foto 7 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-06-m.webp" srcset="assets/img/portfolio/portfolio-06-m.webp 720w, assets/img/portfolio/portfolio-06.webp 1351w" sizes="(max-width: 760px) 46vw, 30vw" width="1351" height="1800" alt="Make-up: Korallfarbener Lidschatten mit kleinen Steinen, Blick zur Seite" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="f"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-13.webp" aria-label="Foto 8 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-13-m.webp" srcset="assets/img/portfolio/portfolio-13-m.webp 720w, assets/img/portfolio/portfolio-13.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Beauty-Shooting: Blick in die Kamera, Arm vor dem Kinn" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="d"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-08.webp" aria-label="Foto 9 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-08-m.webp" srcset="assets/img/portfolio/portfolio-08-m.webp 720w, assets/img/portfolio/portfolio-08.webp 1369w" sizes="(max-width: 760px) 46vw, 30vw" width="1369" height="1800" alt="Make-up: Glow-Make-up mit glattem Zopf" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="h"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-21.webp" aria-label="Foto 10 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-21-m.webp" srcset="assets/img/portfolio/portfolio-21-m.webp 720w, assets/img/portfolio/portfolio-21.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Editorial: Profil mit Perlen entlang von Wange und Hals" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="e"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-10.webp" aria-label="Foto 11 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-10-m.webp" srcset="assets/img/portfolio/portfolio-10-m.webp 720w, assets/img/portfolio/portfolio-10.webp 1363w" sizes="(max-width: 760px) 46vw, 30vw" width="1363" height="1800" alt="Make-up: Blaue Augen, volle Wimpern, glänzende Lippen" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="f"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-14.webp" aria-label="Foto 12 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-14-m.webp" srcset="assets/img/portfolio/portfolio-14-m.webp 720w, assets/img/portfolio/portfolio-14.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Beauty-Shooting: sitzend, Arme über dem Knie" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="g"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-17.webp" aria-label="Foto 13 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-17-m.webp" srcset="assets/img/portfolio/portfolio-17-m.webp 720w, assets/img/portfolio/portfolio-17.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Fashion: Frau im goldenen Spitzenkleid vor einer Treppe" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="h"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-22.webp" aria-label="Foto 14 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-22-m.webp" srcset="assets/img/portfolio/portfolio-22-m.webp 720w, assets/img/portfolio/portfolio-22.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Editorial: Perlen-Make-up, Blick zur Seite" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="a"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-04.webp" aria-label="Foto 15 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-04-m.webp" srcset="assets/img/portfolio/portfolio-04-m.webp 720w, assets/img/portfolio/portfolio-04.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Make-up: Porträt im Halbprofil, natürlicher Glow und Nude-Lippen" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="f"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-15.webp" aria-label="Foto 16 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-15-m.webp" srcset="assets/img/portfolio/portfolio-15-m.webp 720w, assets/img/portfolio/portfolio-15.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Beauty-Shooting: Nahaufnahme mit offenem Haar" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="j"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-27.webp" aria-label="Foto 17 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-27-m.webp" srcset="assets/img/portfolio/portfolio-27-m.webp 720w, assets/img/portfolio/portfolio-27.webp 1195w" sizes="(max-width: 760px) 46vw, 30vw" width="1195" height="1596" alt="Editorial: nasses Haar, rauchige Augen, dunkler Hintergrund" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="h"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-23.webp" aria-label="Foto 18 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-23-m.webp" srcset="assets/img/portfolio/portfolio-23-m.webp 720w, assets/img/portfolio/portfolio-23.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Editorial: Perlen-Make-up, Blick in die Kamera" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="k"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-28.webp" aria-label="Foto 19 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-28-m.webp" srcset="assets/img/portfolio/portfolio-28-m.webp 720w, assets/img/portfolio/portfolio-28.webp 1189w" sizes="(max-width: 760px) 46vw, 30vw" width="1189" height="1591" alt="Fashion: Frau in hellem Fellmantel und weißem Shirt" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="i"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-26.webp" aria-label="Foto 20 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-26-m.webp" srcset="assets/img/portfolio/portfolio-26-m.webp 720w, assets/img/portfolio/portfolio-26.webp 1206w" sizes="(max-width: 760px) 46vw, 30vw" width="1206" height="1611" alt="Brautmode: Model im Brautkleid auf dem Laufsteg" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="b"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-03.webp" aria-label="Foto 21 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-03-m.webp" srcset="assets/img/portfolio/portfolio-03-m.webp 720w, assets/img/portfolio/portfolio-03.webp 1350w" sizes="(max-width: 760px) 46vw, 30vw" width="1350" height="1800" alt="Make-up: Frau mit Lidstrich und Creolen, Blick in die Kamera" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="c"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-07.webp" aria-label="Foto 22 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-07-m.webp" srcset="assets/img/portfolio/portfolio-07-m.webp 720w, assets/img/portfolio/portfolio-07.webp 1350w" sizes="(max-width: 760px) 46vw, 30vw" width="1350" height="1800" alt="Make-up: Korallfarbener Lidschatten mit kleinen Steinen, frontal" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="d"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-09.webp" aria-label="Foto 23 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-09-m.webp" srcset="assets/img/portfolio/portfolio-09-m.webp 720w, assets/img/portfolio/portfolio-09.webp 1362w" sizes="(max-width: 760px) 46vw, 30vw" width="1362" height="1800" alt="Make-up: Bronze-Lidschatten mit geschlossenen Augen" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="e"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-11.webp" aria-label="Foto 24 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-11-m.webp" srcset="assets/img/portfolio/portfolio-11-m.webp 720w, assets/img/portfolio/portfolio-11.webp 1351w" sizes="(max-width: 760px) 46vw, 30vw" width="1351" height="1800" alt="Make-up: Lidstrich und Bronze, Blick nach unten" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="g"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-18.webp" aria-label="Foto 25 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-18-m.webp" srcset="assets/img/portfolio/portfolio-18-m.webp 720w, assets/img/portfolio/portfolio-18.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Fashion: Frau im goldenen Kleid steigt die Treppe hinab" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="a"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-05.webp" aria-label="Foto 26 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-05-m.webp" srcset="assets/img/portfolio/portfolio-05-m.webp 720w, assets/img/portfolio/portfolio-05.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Make-up: Blick nach unten, schimmernde Lider in Bronze" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="f"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-16.webp" aria-label="Foto 27 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-16-m.webp" srcset="assets/img/portfolio/portfolio-16-m.webp 720w, assets/img/portfolio/portfolio-16.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Beauty-Shooting: Blick nach unten, Rouge und Glanz" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="h"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-24.webp" aria-label="Foto 28 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-24-m.webp" srcset="assets/img/portfolio/portfolio-24-m.webp 720w, assets/img/portfolio/portfolio-24.webp 1200w" sizes="(max-width: 760px) 46vw, 30vw" width="1200" height="1800" alt="Editorial: Perlen-Make-up, Hand am Hals" loading="lazy"></span></button></li>
+      <li class="werk" data-modell="l"><button type="button" class="werk__knopf" data-gross="assets/img/portfolio/portfolio-29.webp" aria-label="Foto 29 groß ansehen"><span class="werk__rahmen"><img src="assets/img/portfolio/portfolio-29-m.webp" srcset="assets/img/portfolio/portfolio-29-m.webp 720w, assets/img/portfolio/portfolio-29.webp 1206w" sizes="(max-width: 760px) 46vw, 30vw" width="1206" height="1608" alt="Brautmode: Model im trägerlosen Spitzenkleid vor goldenem Spiegel" loading="lazy"></span></button></li>
+  </ul>
+  </div>
+</main>
+
+<dialog class="gross" id="gross" aria-label="Foto groß">
+  <div class="gross__innen">
+    <div class="gross__oben"><p class="klein gross__text" id="gross-zahl">1 / 19</p><button type="button" id="gross-zu">Schließen <span class="gross__pfeil" aria-hidden="true">×</span></button></div>
+    <div class="gross__bild"><img id="gross-bild" src="" alt=""></div>
+    <div class="gross__unten">
+      <button type="button" id="gross-zurueck" aria-label="Voriges Foto"><span class="gross__pfeil" aria-hidden="true">←</span></button>
+      <p class="klein gross__text" id="gross-titel"></p>
+      <button type="button" id="gross-weiter" aria-label="Nächstes Foto"><span class="gross__pfeil" aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="fuss klein">
+  <span>© 2026 Elsa Cosmetics · Leverkusen</span>
+  <nav aria-label="Weiteres"><a href="index.html">Startseite</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+</footer>
+
+<script>
+(function () {
+  var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wurzel = document.documentElement, geplant = false;
+  function sy() { geplant = false; var max = Math.max(1, wurzel.scrollHeight - innerHeight); wurzel.style.setProperty('--sy', Math.min(1, scrollY / max).toFixed(3)); }
+  addEventListener('scroll', function () { if (!geplant) { geplant = true; requestAnimationFrame(sy); } }, { passive: true });
+  addEventListener('resize', sy); sy();
+  document.getElementById('nach-oben').addEventListener('click', function () { scrollTo({ top: 0, behavior: ruhig ? 'auto' : 'smooth' }); });
+
+  var werke = Array.prototype.slice.call(document.querySelectorAll('.werk'));
+  /* Mappe: Fotos der Reihe nach in die jeweils kürzeste Spalte legen (Seitenverhältnis aus width und height, ohne auf das Laden zu warten) */
+  var mappe = document.getElementById('werke'), spaltenZahl = 0;
+  function stapeln() {
+    var n = innerWidth <= 760 ? 2 : 3;
+    if (n === spaltenZahl) return; spaltenZahl = n;
+    mappe.innerHTML = ''; mappe.classList.add('werke--js');
+    var spalten = [], hoehen = [];
+    for (var i = 0; i < n; i++) { var ul = document.createElement('ul'); ul.className = 'spalte'; mappe.appendChild(ul); spalten.push(ul); hoehen.push(0); }
+    var belegt = spalten.map(function () { return []; });   // je Spalte: [von, bis, modell]
+    werke.forEach(function (w) {
+      var im = w.querySelector('img'), r = (+im.getAttribute('height') / +im.getAttribute('width')) + 0.1;
+      var modell = w.getAttribute('data-modell'), min = Math.min.apply(null, hoehen);
+      // Kandidaten: von kurz nach lang, aber höchstens etwa ein halbes Foto länger als die kürzeste Spalte
+      var reihe = hoehen.map(function (h, i) { return i; }).sort(function (a, b) { return hoehen[a] - hoehen[b]; })
+        .filter(function (i) { return hoehen[i] - min < 0.75; });
+      function frei(k) {
+        var von = hoehen[k], bis = von + r;
+        return [k - 1, k, k + 1].every(function (j) {
+          if (j < 0 || j >= n) return true;
+          return belegt[j].every(function (b) { return b[2] !== modell || b[1] < von - 0.05 || b[0] > bis + 0.05; });
+        });
+      }
+      var k = reihe.filter(frei)[0];
+      if (k === undefined) k = hoehen.map(function (h, i) { return i; }).sort(function (x, y) { return hoehen[x] - hoehen[y]; }).filter(frei)[0];
+      if (k === undefined) k = reihe[0];
+      spalten[k].appendChild(w);
+      belegt[k].push([hoehen[k], hoehen[k] + r, modell]);
+      hoehen[k] += r;
+    });
+  }
+  stapeln(); addEventListener('resize', stapeln);
+
+  /* Großansicht mit Blättern */
+  var gross = document.getElementById('gross'), bild = document.getElementById('gross-bild');
+  var zahl = document.getElementById('gross-zahl'), titel = document.getElementById('gross-titel');
+  var sichtbar = [], pos = 0, quelle = null;
+  function zeigen(i) {
+    pos = (i + sichtbar.length) % sichtbar.length;
+    var w = sichtbar[pos], k = w.querySelector('.werk__knopf'), im = k.querySelector('img');
+    bild.classList.remove('ist-da');
+    bild.onload = function () { requestAnimationFrame(function () { bild.classList.add('ist-da'); }); };
+    bild.src = k.getAttribute('data-gross'); bild.alt = im.alt;
+    zahl.textContent = (pos + 1) + ' / ' + sichtbar.length;
+    titel.textContent = '';
+  }
+  werke.forEach(function (w) {
+    w.querySelector('.werk__knopf').addEventListener('click', function () {
+      sichtbar = werke.filter(function (x) { return !x.hidden; });
+      quelle = w.querySelector('.werk__knopf');
+      gross.showModal(); wurzel.style.overflow = 'hidden';
+      zeigen(sichtbar.indexOf(w));
+      requestAnimationFrame(function () { gross.classList.add('ist-offen'); });
+      document.getElementById('gross-zu').focus({ preventScroll: true });
+    });
+  });
+  function grossZu() { gross.classList.remove('ist-offen'); setTimeout(function () { gross.close(); wurzel.style.overflow = ''; if (quelle) quelle.focus({ preventScroll: true }); }, ruhig ? 0 : 220); }
+  document.getElementById('gross-zu').addEventListener('click', grossZu);
+  document.getElementById('gross-weiter').addEventListener('click', function () { zeigen(pos + 1); });
+  document.getElementById('gross-zurueck').addEventListener('click', function () { zeigen(pos - 1); });
+  gross.addEventListener('cancel', function (e) { e.preventDefault(); grossZu(); });
+  gross.addEventListener('click', function (e) { if (e.target === gross || e.target.classList.contains('gross__bild')) grossZu(); });
+  gross.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') zeigen(pos + 1); if (e.key === 'ArrowLeft') zeigen(pos - 1); });
+  var startX = null;
+  gross.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+  gross.addEventListener('touchend', function (e) { if (startX === null) return; var dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > 50) zeigen(pos + (dx < 0 ? 1 : -1)); startX = null; });
+})();
+</script>
+</body>
+</html>

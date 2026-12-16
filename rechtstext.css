@@ -1,0 +1,26 @@
+/* Gemeinsames Aussehen für Impressum und Datenschutz. Ruhig, gut lesbar, gleiche Schriften wie die Startseite. */
+@font-face { font-family: "Bodoni Moda"; src: url(assets/fonts/BodoniModa.woff2) format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Jost"; src: url(assets/fonts/Jost.woff2) format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root {
+  --sc-canvas: #FFFFFF; --sc-surface: #F4F5F7; --sc-ink: #111215; --sc-ink-soft: #4D525A;
+  --sc-accent: #5C626B; --sc-accent-ink: #FFFFFF;
+  --sc-font-display: "Bodoni Moda", "Didot", Georgia, serif;
+  --sc-font-text: "Jost", "Futura", system-ui, sans-serif;
+}
+.rechtstext { max-width: 46rem; margin: 0 auto; padding: var(--sc-8) var(--sc-gutter) var(--sc-10); }
+.rechtstext__kopf { display: flex; justify-content: space-between; align-items: center; gap: var(--sc-5); padding: var(--sc-5) var(--sc-gutter); border-bottom: 1px solid var(--sc-hairline); }
+.rechtstext__kopf img { width: min(15rem, 52vw); height: auto; }
+.rechtstext__kopf a { font-size: var(--sc-t-xs); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--sc-ink); }
+.rechtstext h1 { font-family: var(--sc-font-display); font-weight: 500; font-size: var(--sc-t-2xl); line-height: 1.05; letter-spacing: -0.015em; margin: 0 0 var(--sc-4); }
+.rechtstext h2 { font-family: var(--sc-font-display); font-weight: 500; font-size: var(--sc-t-lg); margin: var(--sc-8) 0 var(--sc-3); letter-spacing: -0.005em; }
+.rechtstext h3 { font-size: var(--sc-t-base); font-weight: 500; margin: var(--sc-6) 0 var(--sc-2); }
+.rechtstext p, .rechtstext li { color: var(--sc-ink-soft); max-width: 68ch; }
+.rechtstext p { margin: 0 0 var(--sc-3); }
+.rechtstext ul { padding-left: 1.2em; margin: 0 0 var(--sc-3); }
+.rechtstext li { margin-bottom: 6px; }
+.rechtstext address { font-style: normal; color: var(--sc-ink); line-height: 1.7; margin-bottom: var(--sc-3); }
+.rechtstext a { color: var(--sc-ink); }
+.entwurf { background: #F1F3F5; border-left: 2px solid #5C626B; padding: var(--sc-4) var(--sc-5); margin: var(--sc-5) 0 var(--sc-6); }
+.entwurf p { margin: 0; color: #2F3338; }
+.luecke { background: #FFF3C4; color: #3A2F00; padding: 0 4px; border-radius: 2px; }
+.stand { margin-top: var(--sc-8); font-size: var(--sc-t-sm); }
